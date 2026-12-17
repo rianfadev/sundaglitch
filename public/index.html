@@ -1,0 +1,1857 @@
+<!-- ========================================================================= -->
+<!-- TAHAP 1 / 2 — AWAL FILE public/index.html (SUNDA GLITCH by RianFa Dev)    -->
+<!-- Letakkan file ini di: public/index.html dan logo di: public/logo.png      -->
+<!-- ========================================================================= -->
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunda Glitch — Jasa Proteksi APK &amp; AAB by RianFa Dev</title>
+    <meta name="description" content="Layanan jasa proteksi file APK & AAB Android oleh RianFa Dev. Kirim file APK/AAB Anda, pilih fitur dari 21 modul keamanan tingkat lanjut, hanya $10 per proteksi.">
+    <link rel="icon" type="image/png" href="./logo.png">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter (utama) & JetBrains Mono (terminal/aksen glitch) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Fallback aman untuk pemuatan public/logo.png di Vercel maupun preview lokal -->
+    <script>
+        function handleLogoError(img) {
+            if (!img) return;
+            if (!img.dataset.triedAlt) {
+                img.dataset.triedAlt = '1';
+                img.src = '/public/logo.png';
+            } else {
+                img.onerror = null;
+                img.style.display = 'none';
+            }
+        }
+    </script>
+
+    <!-- Konfigurasi Tailwind untuk palet warna khas Sunda Glitch -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        sg: {
+                            bg: '#080C16',
+                            surface: '#111829',
+                            card: '#161F35',
+                            border: '#24314F',
+                            blue: '#2845C7',
+                            electric: '#3B66F5',
+                            cyan: '#38BDF8',
+                            teal: '#14B8A6',
+                            pink: '#F43F5E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Animasi Glitch, Shimmer, dan Pola Geometris Cyber-Sunda -->
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #080C16;
+            color: #F1F5F9;
+            overflow-x: hidden;
+        }
+
+        /* Latar grid cyber halus */
+        .cyber-grid {
+            background-image:
+                linear-gradient(to right, rgba(59, 102, 245, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 102, 245, 0.07) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Efek Scanline tipis khas layar cyber */
+        .scanlines {
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0) 0px,
+                rgba(255, 255, 255, 0) 2px,
+                rgba(15, 23, 42, 0.16) 3px,
+                rgba(15, 23, 42, 0.16) 4px
+            );
+        }
+
+        /* Efek Glitch Halus pada Bingkai Logo public/logo.png */
+        .logo-glitch-wrap {
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .logo-glitch-wrap:hover {
+            transform: scale(1.04);
+            box-shadow: -2px 0 12px rgba(56, 189, 248, 0.45), 2px 0 12px rgba(244, 63, 94, 0.35);
+        }
+
+        /* Animasi Teks Glitch RGB Split Utama */
+        .glitch-title {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-title::before,
+        .glitch-title::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        .glitch-title::before {
+            color: #38BDF8;
+            z-index: -1;
+            animation: glitch-slice-1 3.2s infinite linear alternate-reverse;
+        }
+
+        .glitch-title::after {
+            color: #F43F5E;
+            z-index: -2;
+            animation: glitch-slice-2 2.7s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-slice-1 {
+            0%, 82%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+            84% { clip-path: inset(12% 0 65% 0); transform: translate(-3px, -1px); }
+            87% { clip-path: inset(58% 0 18% 0); transform: translate(3px, 1px); }
+            90% { clip-path: inset(28% 0 42% 0); transform: translate(-2px, 0); }
+            93% { clip-path: inset(75% 0 5% 0); transform: translate(2px, -1px); }
+            96% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+        }
+
+        @keyframes glitch-slice-2 {
+            0%, 78%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+            80% { clip-path: inset(68% 0 12% 0); transform: translate(3px, 1px); }
+            83% { clip-path: inset(15% 0 62% 0); transform: translate(-3px, -1px); }
+            86% { clip-path: inset(44% 0 36% 0); transform: translate(2px, 0); }
+            89% { clip-path: inset(5% 0 80% 0); transform: translate(-2px, 1px); }
+            92% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+        }
+
+        /* Animasi Glitch Kuat saat diklik atau dipicu berkala */
+        .glitch-burst {
+            animation: glitch-shake 0.28s steps(2, end);
+        }
+
+        @keyframes glitch-shake {
+            0% { transform: translate(0, 0) skewX(0deg); }
+            25% { transform: translate(-3px, 1px) skewX(-4deg); }
+            50% { transform: translate(3px, -1px) skewX(4deg); }
+            75% { transform: translate(-2px, -1px) skewX(-2deg); }
+            100% { transform: translate(0, 0) skewX(0deg); }
+        }
+
+        /* Efek Shimmer meluncur kiri ke kanan pada tombol Order */
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(
+                115deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.28) 50%,
+                transparent 100%
+            );
+            animation: shimmer-sweep 3.2s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer-sweep {
+            0% { left: -120%; }
+            45%, 100% { left: 140%; }
+        }
+
+        /* Efek neon lembut pada kartu unggulan */
+        .neon-border-glow {
+            box-shadow: 0 0 35px -8px rgba(59, 102, 245, 0.45), 0 0 20px -10px rgba(20, 184, 166, 0.35);
+        }
+
+        /* Reveal halus saat scroll */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .reveal-item.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-sg-bg text-slate-100 antialiased selection:bg-sg-electric selection:text-white">
+
+    <!-- Canvas Partikel Glitch Responsif di Latar Belakang -->
+    <canvas id="glitchBgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- Lapisan Grid Cyber & Scanline Halus -->
+    <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+    <div class="fixed inset-0 scanlines pointer-events-none z-0 opacity-30"></div>
+
+    <!-- ===================================================================== -->
+    <!-- NAVBAR TETAP (LOGO public/logo.png + SWITCH ID/EN + LOGO ORDER)       -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-sg-bg/85 border-b border-sg-border/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+            <!-- Brand Sunda Glitch memakai public/logo.png -->
+            <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                <div class="logo-glitch-wrap w-10 h-10 rounded-xl bg-gradient-to-br from-sg-blue via-sg-electric to-sg-teal p-[1.5px] shadow-lg shadow-sg-electric/25">
+                    <div class="w-full h-full rounded-[10px] bg-black overflow-hidden flex items-center justify-center">
+                        <img src="./logo.png" alt="Logo Sunda Glitch" onerror="handleLogoError(this)" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-black tracking-wide text-sm sm:text-lg text-white group-hover:text-sg-cyan transition-colors">
+                        SUNDA <span class="text-sg-cyan">GLITCH</span>
+                    </span>
+                    <span class="block font-mono text-[10px] tracking-wider text-sg-teal">
+                        by RianFa Dev
+                    </span>
+                </div>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#cara-order" data-i18n="nav_how" class="hover:text-white transition-colors">Cara Order</a>
+                <a href="#kelebihan" data-i18n="nav_advantages" class="hover:text-white transition-colors">Kelebihan</a>
+                <a href="#fitur" data-i18n="nav_features" class="hover:text-white transition-colors">21 Fitur</a>
+                <a href="#harga" data-i18n="nav_pricing" class="hover:text-white transition-colors">Harga $10</a>
+                <a href="#faq" data-i18n="nav_faq" class="hover:text-white transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Pengalih Bahasa (ID / EN) + Tombol Order dengan Logo Order -->
+            <div class="flex items-center gap-2">
+                <!-- Toggle Bahasa ID | EN -->
+                <div class="inline-flex items-center p-0.5 rounded-xl bg-sg-surface border border-sg-border text-[11px] font-mono font-bold" role="group" aria-label="Pilih Bahasa / Select Language">
+                    <button type="button" id="langBtnId" onclick="setLanguage('id')" class="px-2.5 py-1.5 rounded-[9px] bg-sg-electric text-white transition-all">
+                        ID
+                    </button>
+                    <button type="button" id="langBtnEn" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-[9px] text-slate-400 hover:text-white transition-all">
+                        EN
+                    </button>
+                </div>
+
+                <!-- Tombol Order dengan Logo Order -->
+                <button type="button" onclick="openOrderModal()" class="shimmer-btn inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-gradient-to-r from-sg-blue via-sg-electric to-sg-teal text-white font-bold text-xs sm:text-sm shadow-lg shadow-sg-electric/30 hover:brightness-110 active:scale-95 transition-all">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6V20C3 21.1 3.9 22 5 22H19C20.1 22 21 21.1 21 20V6L18 2H6Z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10C16 12.2 14.2 14 12 14C9.8 14 8 12.2 8 10"/>
+                    </svg>
+                    <span data-i18n="nav_order_btn">Order $10</span>
+                </button>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobileMenuBtn" type="button" aria-label="Menu" class="lg:hidden p-2.5 rounded-xl bg-sg-surface border border-sg-border text-slate-200 hover:border-sg-electric transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="4" y1="7" x2="20" y2="7"/>
+                        <line x1="4" y1="12" x2="20" y2="12"/>
+                        <line x1="4" y1="17" x2="20" y2="17"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-sg-border bg-sg-surface/95 backdrop-blur-xl px-4 py-3 space-y-1">
+            <a href="#cara-order" onclick="closeMobileMenu()" data-i18n="nav_mob_how" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card">Cara Kerja &amp; Alur Order</a>
+            <a href="#kelebihan" onclick="closeMobileMenu()" data-i18n="nav_mob_advantages" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card">Kelebihan &amp; Manfaat</a>
+            <a href="#fitur" onclick="closeMobileMenu()" data-i18n="nav_mob_features" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card">21 Fitur Proteksi</a>
+            <a href="#harga" onclick="closeMobileMenu()" data-i18n="nav_mob_pricing" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card">Jasa Proteksi ($10)</a>
+            <a href="#faq" onclick="closeMobileMenu()" data-i18n="nav_mob_faq" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card">Pertanyaan Umum (FAQ)</a>
+        </div>
+    </header>
+
+    <main id="top" class="relative z-10">
+
+        <!-- =================================================================== -->
+        <!-- HERO SECTION: SUNDA GLITCH + LOGO + ANIMASI GLITCH + LIVE TERMINAL  -->
+        <!-- =================================================================== -->
+        <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 overflow-hidden">
+            <!-- Ornamen Geometris Kujang & Kawung Sunda (Watermark Cyber Halus) -->
+            <div class="pointer-events-none absolute -right-24 top-4 w-80 h-80 sm:w-[460px] sm:h-[460px] opacity-[0.07]">
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <circle cx="100" cy="100" r="88" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="6 4"/>
+                    <circle cx="100" cy="100" r="64" stroke="#14B8A6" stroke-width="1"/>
+                    <ellipse cx="100" cy="48" rx="18" ry="30" stroke="#3B66F5" stroke-width="1.5"/>
+                    <ellipse cx="100" cy="152" rx="18" ry="30" stroke="#3B66F5" stroke-width="1.5"/>
+                    <ellipse cx="48" cy="100" rx="30" ry="18" stroke="#3B66F5" stroke-width="1.5"/>
+                    <ellipse cx="152" cy="100" rx="30" ry="18" stroke="#3B66F5" stroke-width="1.5"/>
+                    <path d="M104 42C122 60 128 84 114 106C106 118 96 124 96 142L100 160L90 154C88 134 94 120 84 104C74 88 84 62 104 42Z" stroke="#38BDF8" stroke-width="2" fill="rgba(59,102,245,0.18)"/>
+                </svg>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Kolom Kiri: Headline Glitch, Identitas RianFa Dev & CTA -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sg-surface/90 border border-sg-electric/40 text-[11px] sm:text-xs font-mono text-sg-cyan mb-5 shadow-md shadow-sg-blue/20">
+                            <span class="w-2 h-2 rounded-full bg-sg-teal animate-pulse"></span>
+                            <span data-i18n="hero_badge">JASA PROTEKSI APK &amp; AAB // OLEH RIANFA DEV</span>
+                        </div>
+
+                        <!-- Judul dengan Logo public/logo.png + Efek Glitch -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <div class="logo-glitch-wrap w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-gradient-to-br from-sg-blue via-sg-cyan to-sg-teal p-[2px] shadow-xl shadow-sg-electric/30">
+                                <div class="w-full h-full rounded-[14px] bg-black overflow-hidden flex items-center justify-center">
+                                    <img src="./logo.png" alt="Sunda Glitch Official Logo" onerror="handleLogoError(this)" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06] text-white">
+                                <span id="heroGlitchWord" class="glitch-title bg-gradient-to-r from-white via-sg-cyan to-sg-teal bg-clip-text text-transparent cursor-pointer" data-text="SUNDA GLITCH">
+                                    SUNDA GLITCH
+                                </span>
+                            </h1>
+                        </div>
+
+                        <h2 data-i18n="hero_subtitle" class="mt-3 text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-200">
+                            Jasa Proteksi APK &amp; AAB Anti-Modder
+                        </h2>
+
+                        <p data-i18n-html="hero_desc" class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Layanan <strong class="text-white">jasa pengamanan file aplikasi Android</strong> (bukan penjualan aplikasi Sunda Glitch). Anda cukup mengirimkan file <span class="text-sg-cyan font-semibold">.APK</span> atau <span class="text-sg-teal font-semibold">.AAB</span>, lalu bebas memilih sendiri fitur mana saja dari <strong class="text-white">21 lapisan keamanan</strong> — hanya <strong class="text-white">$10 per proteksi</strong>.
+                        </p>
+
+                        <!-- Tombol Aksi Utama -->
+                        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                            <button type="button" onclick="openOrderModal()" class="shimmer-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sg-blue via-sg-electric to-sg-teal text-white font-bold text-sm sm:text-base shadow-xl shadow-sg-electric/30 hover:brightness-110 active:scale-95 transition-all">
+                                <span class="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M6 2L3 6V20C3 21.1 3.9 22 5 22H19C20.1 22 21 21.1 21 20V6L18 2H6Z"/>
+                                        <line x1="3" y1="6" x2="21" y2="6"/>
+                                        <path d="M16 10C16 12.2 14.2 14 12 14C9.8 14 8 12.2 8 10"/>
+                                    </svg>
+                                </span>
+                                <span data-i18n="hero_cta_order">Order Jasa Proteksi — $10</span>
+                            </button>
+
+                            <a href="#fitur" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-sg-surface/90 border border-sg-border text-slate-200 font-semibold text-sm sm:text-base hover:border-sg-cyan/60 hover:text-white transition-all">
+                                <svg class="w-4 h-4 text-sg-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 2.5L19.5 5.5V11.8C19.5 16.8 16 20 12 21.5C8 20 4.5 16.8 4.5 11.8V5.5L12 2.5Z"/>
+                                    <polyline points="9 12.2 11.2 14.4 15.5 9.8"/>
+                                </svg>
+                                <span data-i18n="hero_cta_features">Lihat 21 Fitur</span>
+                            </a>
+                        </div>
+
+                        <!-- Statistik Ringkas + Kredit RianFa Dev -->
+                        <div class="mt-8 grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0">
+                            <div class="p-3 rounded-2xl bg-sg-surface/80 border border-sg-border/80">
+                                <div class="text-xl sm:text-2xl font-black text-white font-mono">21</div>
+                                <div data-i18n="stat_modules" class="text-[11px] sm:text-xs text-slate-400">Modul Pilihan</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-sg-surface/80 border border-sg-border/80">
+                                <div class="text-xl sm:text-2xl font-black text-sg-teal font-mono">AES-256</div>
+                                <div data-i18n="stat_enc" class="text-[11px] sm:text-xs text-slate-400">Enkripsi DEX GCM</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-sg-surface/80 border border-sg-border/80">
+                                <div class="text-xl sm:text-2xl font-black text-sg-cyan font-mono">$10</div>
+                                <div data-i18n="stat_price" class="text-[11px] sm:text-xs text-slate-400">Per 1x Jasa Proteksi</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 inline-flex items-center gap-2 text-xs text-slate-400 font-mono">
+                            <span data-i18n="hero_creator_label">Dibuat &amp; Dikelola oleh</span>
+                            <span class="px-2 py-0.5 rounded-md bg-sg-blue/25 border border-sg-electric/40 text-sg-cyan font-bold">
+                                RianFa Dev
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Kartu Simulasi Terminal Proteksi Sunda Glitch -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl bg-sg-surface/95 border border-sg-border neon-border-glow overflow-hidden">
+                            <!-- Header Terminal -->
+                            <div class="px-4 py-3 bg-gradient-to-r from-sg-blue/90 to-[#1A2F96] flex items-center justify-between border-b border-white/10">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                    </div>
+                                    <span class="font-mono text-xs font-bold text-white tracking-wide">sunda-glitch://engine</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md bg-white/15 font-mono text-[10px] font-bold text-sg-cyan">
+                                    APK &amp; AAB
+                                </span>
+                            </div>
+
+                            <!-- Isi Log Simulasi -->
+                            <div class="p-4 sm:p-5 bg-[#0B101C]">
+                                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+                                    <span data-i18n="term_title">Logs // Simulasi Proteksi Langsung</span>
+                                    <button type="button" onclick="restartTerminalDemo()" data-i18n="term_replay" class="text-sg-cyan hover:underline">Ulangi</button>
+                                </div>
+                                <div id="liveTerminal" class="h-56 overflow-y-auto rounded-2xl bg-[#070B13] border border-sg-border/70 p-3.5 font-mono text-[11px] sm:text-xs leading-relaxed text-emerald-300 space-y-1.5">
+                                    <!-- Diisi otomatis oleh JavaScript -->
+                                </div>
+
+                                <!-- Status Bar Proteksi -->
+                                <div class="mt-4 grid grid-cols-2 gap-2.5">
+                                    <div class="px-3 py-2.5 rounded-xl bg-sg-card/90 border border-sg-border/70 flex items-center gap-2.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-sg-teal animate-ping"></span>
+                                        <div class="leading-tight">
+                                            <div class="text-[10px] text-slate-400 font-mono">MODE</div>
+                                            <div data-i18n="term_mode_val" class="text-xs font-bold text-white">Play-Store-Safe</div>
+                                        </div>
+                                    </div>
+                                    <div class="px-3 py-2.5 rounded-xl bg-sg-card/90 border border-sg-border/70 flex items-center gap-2.5">
+                                        <svg class="w-4 h-4 text-sg-cyan shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                            <path d="M12 2.5L19.5 5.5V11.8C19.5 16.8 16 20 12 21.5C8 20 4.5 16.8 4.5 11.8V5.5L12 2.5Z"/>
+                                            <polyline points="9 12.2 11.2 14.4 15.5 9.8"/>
+                                        </svg>
+                                        <div class="leading-tight">
+                                            <div class="text-[10px] text-slate-400 font-mono">STATUS</div>
+                                            <div data-i18n="term_status_val" class="text-xs font-bold text-sg-teal">Anti-Tamper Aktif</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SECTION ALUR LAYANAN JASA (KIRIM APK/AAB -> PILIH FITUR -> $10)     -->
+        <!-- =================================================================== -->
+        <section id="cara-order" class="py-14 sm:py-20 border-t border-sg-border/50 bg-sg-surface/45">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+                    <span data-i18n="how_badge" class="inline-block px-3 py-1 rounded-full bg-sg-teal/15 border border-sg-teal/40 font-mono text-xs text-sg-teal mb-3">
+                        ALUR LAYANAN JASA
+                    </span>
+                    <h2 data-i18n-html="how_title" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        Cara Kerja Jasa Proteksi <span class="text-sg-cyan">$10</span>
+                    </h2>
+                    <p data-i18n="how_sub" class="mt-3 text-sm sm:text-base text-slate-400">
+                        Kami menyediakan layanan proteksi per file (bukan menjual aplikasi Sunda Glitch). Cukup kirim file APK/AAB Anda lalu pilih fitur yang diinginkan:
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Langkah 1 -->
+                    <div class="reveal-item relative p-6 rounded-2xl bg-sg-card/90 border border-sg-border hover:border-sg-cyan/60 transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-sg-electric/20 border border-sg-electric/40 flex items-center justify-center text-sg-cyan">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs font-black text-sg-cyan/80 bg-sg-bg px-2.5 py-1 rounded-lg border border-sg-border">STEP 01</span>
+                        </div>
+                        <h3 data-i18n="step1_title" class="text-base font-bold text-white">Kirim File APK / AAB Anda</h3>
+                        <p data-i18n="step1_desc" class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Kirim berkas build aplikasi jadi Anda (.apk atau .aab) kepada kami via WhatsApp atau Telegram — tanpa perlu menyerahkan source code.
+                        </p>
+                    </div>
+
+                    <!-- Langkah 2 -->
+                    <div class="reveal-item relative p-6 rounded-2xl bg-sg-card/90 border border-sg-border hover:border-sg-teal/60 transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-sg-teal/20 border border-sg-teal/40 flex items-center justify-center text-sg-teal">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 11 12 14 22 4"/>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs font-black text-sg-teal/90 bg-sg-bg px-2.5 py-1 rounded-lg border border-sg-border">STEP 02</span>
+                        </div>
+                        <h3 data-i18n="step2_title" class="text-base font-bold text-white">Pilih Fitur Proteksi Sendiri</h3>
+                        <p data-i18n="step2_desc" class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Setelah file diterima, Anda bebas memilih fitur mana saja dari 21 modul keamanan (Anti-Root, Anti-Hook, Anti-Screenshot, Play-Safe, dll.).
+                        </p>
+                    </div>
+
+                    <!-- Langkah 3 -->
+                    <div class="reveal-item relative p-6 rounded-2xl bg-sg-card/90 border border-sg-border hover:border-sg-cyan/60 transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-sg-electric/20 border border-sg-electric/40 flex items-center justify-center text-sg-cyan">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2.5L19.5 5.5V11.8C19.5 16.8 16 20 12 21.5C8 20 4.5 16.8 4.5 11.8V5.5L12 2.5Z"/>
+                                    <polyline points="9 12.2 11.2 14.4 15.5 9.8"/>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs font-black text-sg-cyan/80 bg-sg-bg px-2.5 py-1 rounded-lg border border-sg-border">STEP 03</span>
+                        </div>
+                        <h3 data-i18n="step3_title" class="text-base font-bold text-white">Diproses &amp; Siap Rilis ($10)</h3>
+                        <p data-i18n="step3_desc" class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            RianFa Dev memproses proteksi dan mengirimkan kembali file yang telah diamankan &amp; ditandatangani. File asli langsung dihapus demi privasi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SECTION KELEBIHAN & MANFAAT                                         -->
+        <!-- =================================================================== -->
+        <section id="kelebihan" class="py-14 sm:py-20 border-t border-sg-border/50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+                    <span data-i18n="adv_badge" class="inline-block px-3 py-1 rounded-full bg-sg-blue/20 border border-sg-electric/40 font-mono text-xs text-sg-cyan mb-3">
+                        KELEBIHAN &amp; MANFAAT
+                    </span>
+                    <h2 data-i18n-html="adv_title" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        Kenapa Memilih Jasa <span class="text-sg-cyan">Sunda Glitch</span>?
+                    </h2>
+                    <p data-i18n="adv_sub" class="mt-3 text-sm sm:text-base text-slate-400">
+                        Dirancang oleh RianFa Dev untuk menangkis alat modder masa kini—ringan dijalankan serta aman untuk distribusi lokal maupun Google Play Store.
+                    </p>
+                </div>
+
+                <!-- Grid 6 Kelebihan Utama -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Kartu 1 -->
+                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-electric/70 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-sg-electric/15 border border-sg-electric/30 flex items-center justify-center text-sg-cyan mb-4 group-hover:scale-105 transition-transform">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="adv1_title" class="text-base font-bold text-white">Enkripsi AES-256-GCM di Memori</h3>
+                        <p data-i18n="adv1_desc" class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Class DEX utama disembunyikan dan dienkripsi AES-256-GCM ke folder assets/, lalu didekripsi langsung di RAM tanpa menyisakan file DEX terbuka di penyimpanan.
+                        </p>
+                    </div>
+
+                    <!-- Kartu 2 -->
+                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-teal/70 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-sg-teal/15 border border-sg-teal/30 flex items-center justify-center text-sg-teal mb-4 group-hover:scale-105 transition-transform">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 8h14l-1 12.5H6L5 8z"/>
+                                <path d="M8.5 8a3.5 3.5 0 0 1 7 0"/>
+                                <polygon points="10.5 11.8 14.8 14.2 10.5 16.6"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="adv2_title" class="text-base font-bold text-white">100% Mendukung APK &amp; AAB</h3>
+                        <p data-i18n="adv2_desc" class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Otomatis mengenali format target: mode ketat byte-for-byte untuk rilis APK langsung, serta mode Play-Store-Safe (Play-Aware pairip) untuk unggah AAB ke Play Console.
+                        </p>
+                    </div>
+
+                    <!-- Kartu 3 -->
+                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-electric/70 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-sg-electric/15 border border-sg-electric/30 flex items-center justify-center text-sg-cyan mb-4 group-hover:scale-105 transition-transform">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="8 7 3 12 8 17"/>
+                                <polyline points="16 7 21 12 16 17"/>
+                                <line x1="13.5" y1="5.5" x2="10.5" y2="18.5"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="adv3_title" class="text-base font-bold text-white">Tanpa Ubah Source Code</h3>
+                        <p data-i18n="adv3_desc" class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Cukup kirim file APK atau AAB jadi Anda. Tidak perlu integrasi SDK rumit atau membongkar proyek Android Studio, Flutter, Unity, maupun Kodular Anda.
+                        </p>
+                    </div>
+
+                    <!-- Kartu 4 -->
+                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-teal/70 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-sg-teal/15 border border-sg-teal/30 flex items-center justify-center text-sg-teal mb-4 group-hover:scale-105 transition-transform">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.5L19.5 5.5V11.8C19.5 16.8 16 20 12 21.5C8 20 4.5 16.8 4.5 11.8V5.5L12 2.5Z"/>
+                                <polyline points="9 12.2 11.2 14.4 15.5 9.8"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="adv4_title" class="text-base font-bold text-white">Lawan Alat Modder Populer</h3>
+                        <p data-i18n="adv4_desc" class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Efektif menangkal MT Manager, NP Manager, ApkSignatureKiller, Lucky Patcher, Frida, LSPosed, HttpCanary, Reqable, PCAPdroid, VMOS, hingga BlueStacks &amp; Cloud Phone.
+                        </p>
+                    </div>
+
+                    <!-- Kartu 5 -->
+                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-electric/70 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-sg-electric/15 border border-sg-electric/30 flex items-center justify-center text-sg-cyan mb-4 group-hover:scale-105 transition-transform">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="adv5_title" class="text-base font-bold text-white">Ringan, Cepat &amp; Stabil</h3>
+                        <p data-i18n="adv5_desc" class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Dilengkapi opsi kompresi DEX Packing (None / Compress / Recompress) serta filter class konservatif agar aplikasi tetap mulus dibuka di semua spesifikasi HP.
+                        </p>
+                    </div>
+
+                    <!-- Kartu 6 -->
+                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-teal/70 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-sg-teal/15 border border-sg-teal/30 flex items-center justify-center text-sg-teal mb-4 group-hover:scale-105 transition-transform">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2.8" y="5.5" width="18.4" height="13" rx="2.2"/>
+                                <line x1="2.8" y1="10" x2="21.2" y2="10"/>
+                                <line x1="6.5" y1="14.5" x2="11" y2="14.5"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="adv6_title" class="text-base font-bold text-white">Amankan Pendapatan &amp; Bisnis</h3>
+                        <p data-i18n="adv6_desc" class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Mencegah kebocoran API/Firebase, menghentikan bypass fitur VIP/langganan, serta melindungi aplikasi ujian (Exam) dari screenshot, rekam layar, dan jendela melayang.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ========================================================================= -->
+<!-- AKHIR TAHAP 1 / 2 — JANGAN TUTUP TAG </main> ATAU </body> DULU            -->
+<!-- Lanjutkan tempel Tahap 2 tepat di bawah baris ini.                        -->
+<!-- ========================================================================= -->
+
+<!-- ========================================================================= -->
+<!-- TAHAP 2 / 2 — BAGIAN AKHIR public/index.html (SUNDA GLITCH by RianFa Dev) -->
+<!-- Tempel tepat di bawah baris akhir Tahap 1 hingga tag penutup </html>      -->
+<!-- ========================================================================= -->
+
+        <!-- =================================================================== -->
+        <!-- SECTION KATALOG 21 FITUR PROTEKSI (DWIBAHASA + FILTER KATEGORI)     -->
+        <!-- =================================================================== -->
+        <section id="fitur" class="py-14 sm:py-20 border-t border-sg-border/50 bg-sg-surface/30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-8 reveal-item">
+                    <span data-i18n="feat_badge" class="inline-block px-3 py-1 rounded-full bg-sg-teal/15 border border-sg-teal/40 font-mono text-xs text-sg-teal mb-3">
+                        ARSITEKTUR 21 LAPIS KEAMANAN
+                    </span>
+                    <h2 data-i18n-html="feat_title" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        Pilih Fitur dari <span class="text-sg-cyan">21 Modul Proteksi</span>
+                    </h2>
+                    <p data-i18n="feat_sub" class="mt-3 text-sm sm:text-base text-slate-400">
+                        Setelah mengirimkan file APK atau AAB, Anda bebas memilih kombinasi modul mana saja yang ingin diaktifkan pada aplikasi Anda.
+                    </p>
+                </div>
+
+                <!-- Tab Filter Kategori Fitur -->
+                <div id="featureFilterBar" class="flex flex-wrap items-center justify-center gap-2 mb-8">
+                    <button type="button" data-filter="all" data-i18n="tab_all" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sg-electric text-white border border-sg-electric transition-all">
+                        Semua (21)
+                    </button>
+                    <button type="button" data-filter="core" data-i18n="tab_core" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all">
+                        Enkripsi &amp; Obfuskasi
+                    </button>
+                    <button type="button" data-filter="integrity" data-i18n="tab_integrity" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all">
+                        Integritas &amp; Anti-Edit
+                    </button>
+                    <button type="button" data-filter="runtime" data-i18n="tab_runtime" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all">
+                        Anti-Analisis &amp; Runtime
+                    </button>
+                    <button type="button" data-filter="privacy" data-i18n="tab_privacy" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all">
+                        Privasi, Store &amp; Aksi
+                    </button>
+                </div>
+
+                <!-- Grid Kartu Fitur (Dirender dinamis sesuai bahasa aktif) -->
+                <div id="featuresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Otomatis diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SECTION HARGA JASA ($10 PER 1x PROTEKSI FILE APK / AAB)             -->
+        <!-- =================================================================== -->
+        <section id="harga" class="py-14 sm:py-20 border-t border-sg-border/50 bg-sg-surface/45">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal-item">
+                    <span data-i18n="price_badge" class="inline-block px-3 py-1 rounded-full bg-sg-blue/20 border border-sg-electric/40 font-mono text-xs text-sg-cyan mb-3">
+                        TARIF JASA TRANSPARAN
+                    </span>
+                    <h2 data-i18n="price_title" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        Satu Harga Jasa, Bebas Pilih Fitur
+                    </h2>
+                    <p data-i18n="price_sub" class="mt-3 text-sm sm:text-base text-slate-400">
+                        Kami menjual layanan jasa proteksi per file APK/AAB (bukan aplikasi Sunda Glitch). Kirim file Anda, tentukan fiturnya, dan bayar hanya $10 per proteksi.
+                    </p>
+                </div>
+
+                <!-- Kartu Pricing Premium $10 -->
+                <div class="reveal-item relative max-w-3xl mx-auto rounded-3xl p-[1.5px] bg-gradient-to-br from-sg-electric via-sg-cyan to-sg-teal neon-border-glow">
+                    <div class="rounded-[22px] bg-sg-bg/95 p-6 sm:p-9">
+                        <!-- Catatan Penting Layanan Jasa -->
+                        <div class="mb-6 px-4 py-3 rounded-2xl bg-sg-blue/15 border border-sg-electric/35 flex items-start gap-3">
+                            <svg class="w-5 h-5 text-sg-cyan shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <p data-i18n-html="price_notice" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                <strong class="text-white">Catatan Layanan:</strong> Harga <strong class="text-sg-cyan">$10</strong> adalah untuk <strong class="text-white">jasa 1x proteksi file APK/AAB Anda</strong> (bukan pembelian aplikasi Sunda Glitch). Anda kirim file aplikasi, lalu bebas memilih fitur proteksi yang diinginkan.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-7 border-b border-sg-border">
+                            <div class="flex items-start gap-4">
+                                <!-- Logo Order Khusus Kartu Harga -->
+                                <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-sg-blue via-sg-electric to-sg-teal flex items-center justify-center shadow-lg shadow-sg-electric/30">
+                                    <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M6 2L3 6V20C3 21.1 3.9 22 5 22H19C20.1 22 21 21.1 21 20V6L18 2H6Z"/>
+                                        <line x1="3" y1="6" x2="21" y2="6"/>
+                                        <path d="M12 10.5L15.5 12V15C15.5 17.2 13.9 18.6 12 19.3C10.1 18.6 8.5 17.2 8.5 15V12L12 10.5Z" fill="rgba(255,255,255,0.2)"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span data-i18n="price_tag" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sg-teal/15 text-sg-teal font-mono text-[11px] font-bold">
+                                        JASA PROTEKSI PER FILE
+                                    </span>
+                                    <h3 data-i18n="price_plan_name" class="mt-1.5 text-xl sm:text-2xl font-black text-white">
+                                        Single App Protection Service
+                                    </h3>
+                                    <p data-i18n="price_plan_sub" class="text-xs sm:text-sm text-slate-400">
+                                        Kirim 1 file APK / AAB Anda &amp; pilih sendiri fitur proteksinya
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="md:text-right">
+                                <div class="flex items-baseline md:justify-end gap-1">
+                                    <span class="text-4xl sm:text-5xl font-black text-white font-mono">$10</span>
+                                    <span data-i18n="price_per" class="text-xs sm:text-sm text-slate-400 font-medium">/ 1x proteksi</span>
+                                </div>
+                                <div data-i18n="price_idr" class="text-xs font-mono text-sg-cyan mt-1">
+                                    ± Rp160.000 (Sekali Bayar per Build)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Daftar Benefit Paket Jasa $10 -->
+                        <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-slate-200">
+                            <div class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sg-teal shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n-html="ben_1">Kirim file <strong>.APK atau .AAB</strong>, lalu bebas pilih kombinasi dari <strong>21 fitur</strong></span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sg-teal shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n-html="ben_2">Mendukung rilis <strong>APK langsung</strong> maupun <strong>AAB Play-Store-Safe</strong></span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sg-teal shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n-html="ben_3">Ditandatangani ulang (<strong>Signing Keystore</strong>) rapi &amp; langsung siap rilis</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sg-teal shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n-html="ben_4">Konsultasi pemilihan fitur aman langsung bersama <strong>RianFa Dev</strong></span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sg-teal shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n-html="ben_5"><strong>Gratis 1x penyesuaian</strong> filter class apabila diperlukan setelah tes</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sg-teal shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n-html="ben_6"><strong>Privasi 100% terjaga</strong> — file Anda langsung dihapus setelah selesai</span>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Order Besar -->
+                        <div class="mt-8 flex flex-col sm:flex-row items-center gap-3">
+                            <button type="button" onclick="openOrderModal()" class="shimmer-btn w-full sm:flex-1 inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-sg-blue via-sg-electric to-sg-teal text-white font-extrabold text-sm sm:text-base shadow-xl shadow-sg-electric/30 hover:brightness-110 active:scale-[0.98] transition-all">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 2L3 6V20C3 21.1 3.9 22 5 22H19C20.1 22 21 21.1 21 20V6L18 2H6Z"/>
+                                    <line x1="3" y1="6" x2="21" y2="6"/>
+                                    <path d="M16 10C16 12.2 14.2 14 12 14C9.8 14 8 12.2 8 10"/>
+                                </svg>
+                                <span data-i18n="price_cta">Order Jasa Proteksi — $10</span>
+                            </button>
+                            <div class="text-center sm:text-left text-xs text-slate-400 px-2">
+                                <span data-i18n="price_fast">Proses cepat &amp; responsif</span><br>
+                                <span class="text-sg-cyan font-mono">QRIS / Bank / E-Wallet / PayPal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SECTION FAQ (PERTANYAAN UMUM DWIBAHASA)                             -->
+        <!-- =================================================================== -->
+        <section id="faq" class="py-14 sm:py-20 border-t border-sg-border/50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-xl mx-auto mb-10 reveal-item">
+                    <span data-i18n="faq_badge" class="inline-block px-3 py-1 rounded-full bg-sg-teal/15 border border-sg-teal/40 font-mono text-xs text-sg-teal mb-3">
+                        TANYA JAWAB (FAQ)
+                    </span>
+                    <h2 data-i18n="faq_title" class="text-2xl sm:text-3xl font-extrabold text-white">
+                        Pertanyaan yang Sering Diajukan
+                    </h2>
+                </div>
+
+                <div class="space-y-3" id="faqList">
+                    <!-- FAQ Item 1: Penegasan Layanan Jasa vs Jual Aplikasi -->
+                    <div class="rounded-2xl bg-sg-card/85 border border-sg-border overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
+                            <span data-i18n="faq1_q" class="font-bold text-sm sm:text-base text-white">Apakah harga $10 untuk membeli aplikasi Sunda Glitch atau jasa proteksi?</span>
+                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div data-i18n-html="faq1_a" class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Harga <strong class="text-slate-200">$10 adalah untuk layanan jasa proteksi per 1 file APK atau AAB</strong> (kami tidak menjual aplikasi Sunda Glitch). Anda cukup mengirimkan file APK/AAB Anda, lalu memilih sendiri fitur proteksi mana saja yang ingin diaktifkan.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="rounded-2xl bg-sg-card/85 border border-sg-border overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
+                            <span data-i18n="faq2_q" class="font-bold text-sm sm:text-base text-white">Apakah hasil proteksi aman diunggah ke Google Play Store?</span>
+                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div data-i18n-html="faq2_a" class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Ya, sangat aman. Sunda Glitch mendukung mode otomatis <strong class="text-slate-200">Play-Store-Safe</strong> untuk file <code class="text-sg-cyan">.aab</code>, termasuk kompatibilitas Play App Signing, pairip-aware, dan Protect Play Store tanpa ribet input SHA-256.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="rounded-2xl bg-sg-card/85 border border-sg-border overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
+                            <span data-i18n="faq3_q" class="font-bold text-sm sm:text-base text-white">Apakah saya perlu mengirimkan source code aplikasi?</span>
+                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div data-i18n-html="faq3_a" class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Tidak perlu sama sekali. Cukup kirim file build jadi (<code class="text-sg-cyan">.apk</code> atau <code class="text-sg-cyan">.aab</code>). Source code proyek Anda tetap aman 100% di perangkat Anda sendiri.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="rounded-2xl bg-sg-card/85 border border-sg-border overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
+                            <span data-i18n="faq4_q" class="font-bold text-sm sm:text-base text-white">Apakah aplikasi akan menjadi lambat setelah diproteksi?</span>
+                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div data-i18n-html="faq4_a" class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Tidak. Sunda Glitch memakai pemuatan DEX di memori yang ringan dengan pilihan <strong class="text-slate-200">DEX Packing (Compress)</strong> yang seimbang, sehingga aplikasi tetap cepat dibuka dan mulus di semua spesifikasi Android.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER DENGAN LOGO public/logo.png & KREDIT RIANFA DEV                -->
+    <!-- ===================================================================== -->
+    <footer class="relative z-10 border-t border-sg-border bg-sg-bg/95 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+            <div class="flex flex-col sm:flex-row items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sg-blue via-sg-electric to-sg-teal p-[1.5px]">
+                    <div class="w-full h-full rounded-[10px] bg-black overflow-hidden flex items-center justify-center">
+                        <img src="./logo.png" alt="Logo Sunda Glitch" onerror="handleLogoError(this)" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div>
+                    <div class="font-black text-base tracking-wide text-white">
+                        SUNDA <span class="text-sg-cyan">GLITCH</span>
+                    </div>
+                    <p data-i18n="footer_tagline" class="text-xs text-slate-400 mt-0.5">
+                        Jasa Proteksi APK &amp; AAB Android • Obfuskasi • Runtime Guard
+                    </p>
+                </div>
+            </div>
+            <div class="text-xs font-mono text-slate-400">
+                <div>
+                    <span data-i18n="footer_created">Dibuat oleh</span>
+                    <strong class="text-sg-cyan">RianFa Dev</strong>
+                </div>
+                <div class="text-slate-500 mt-1">
+                    &copy; <span id="yearNow">2026</span> Sunda Glitch. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL ORDER INTERAKTIF (KIRIM APK/AAB + CHECKLIST PILIH FITUR — $10)  -->
+    <!-- ===================================================================== -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-xl rounded-3xl bg-sg-surface border border-sg-border shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <!-- Header Modal -->
+            <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-sg-blue to-[#1A2F96] flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6V20C3 21.1 3.9 22 5 22H19C20.1 22 21 21.1 21 20V6L18 2H6Z"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <path d="M16 10C16 12.2 14.2 14 12 14C9.8 14 8 12.2 8 10"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 data-i18n="modal_title" class="font-extrabold text-sm sm:text-base text-white">Order Jasa Proteksi Sunda Glitch</h3>
+                        <p data-i18n="modal_sub" class="text-[11px] font-mono text-sg-cyan">Kirim APK/AAB Anda &amp; Pilih Fitur — $10 / Proteksi</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeOrderModal()" aria-label="Close" class="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Form Isi Modal -->
+            <form id="orderForm" class="p-5 sm:p-6 space-y-4 overflow-y-auto">
+                <div class="px-3.5 py-2.5 rounded-xl bg-sg-bg/90 border border-sg-electric/35 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+                    <span data-i18n-html="modal_info">
+                        <strong class="text-sg-cyan">Info:</strong> Layanan ini adalah <strong class="text-white">jasa proteksi per file</strong>. Setelah menekan tombol order, kirimkan file <strong class="text-white">.APK / .AAB</strong> Anda ke <strong class="text-white">RianFa Dev</strong> melalui chat.
+                    </span>
+                </div>
+
+                <div>
+                    <label for="orderAppName" data-i18n="modal_app_label" class="block text-xs font-bold text-slate-300 mb-1.5">Nama Aplikasi / Proyek</label>
+                    <input id="orderAppName" type="text" required data-i18n-placeholder="modal_app_ph" placeholder="Contoh: MyExam Pro / Aplikasi Toko" class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sg-cyan">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="orderFormat" data-i18n="modal_format_label" class="block text-xs font-bold text-slate-300 mb-1.5">Format File yang Akan Dikirim</label>
+                        <select id="orderFormat" class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white focus:outline-none focus:border-sg-cyan">
+                            <option value="APK" data-i18n="opt_apk">APK (Rilis Langsung)</option>
+                            <option value="AAB" data-i18n="opt_aab">AAB (Google Play Store)</option>
+                            <option value="Consult" data-i18n="opt_consult">Belum Yakin / Konsultasi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="orderAction" data-i18n="modal_action_label" class="block text-xs font-bold text-slate-300 mb-1.5">Detection Action</label>
+                        <select id="orderAction" class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white focus:outline-none focus:border-sg-cyan">
+                            <option value="Force Close (Silent)" data-i18n="opt_fc">Force Close (Silent)</option>
+                            <option value="Show Warning (Alert Dialog)" data-i18n="opt_alert">Show Warning (Alert Dialog)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pemilih Fitur Interaktif (Klien Bebas Centang Fitur yang Diinginkan) -->
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <label data-i18n="modal_pick_label" class="text-xs font-bold text-slate-300">Pilih Fitur Proteksi yang Diinginkan</label>
+                        <div class="flex items-center gap-2 text-[11px] font-mono">
+                            <button type="button" onclick="selectRecommendedOrderFeatures()" data-i18n="modal_btn_rec" class="text-sg-teal hover:underline">Rekomendasi</button>
+                            <span class="text-slate-600">|</span>
+                            <button type="button" onclick="toggleAllOrderFeatures(true)" data-i18n="modal_btn_all" class="text-sg-cyan hover:underline">Semua</button>
+                            <span class="text-slate-600">|</span>
+                            <button type="button" onclick="toggleAllOrderFeatures(false)" data-i18n="modal_btn_clear" class="text-slate-400 hover:underline">Reset</button>
+                        </div>
+                    </div>
+                    <div id="orderFeatureChecklist" class="max-h-40 overflow-y-auto p-3 rounded-xl bg-sg-bg border border-sg-border grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <!-- Diisi otomatis oleh JS -->
+                    </div>
+                </div>
+
+                <div>
+                    <label for="orderNotes" data-i18n="modal_notes_label" class="block text-xs font-bold text-slate-300 mb-1.5">Catatan Tambahan (Opsional)</label>
+                    <textarea id="orderNotes" rows="2" data-i18n-placeholder="modal_notes_ph" placeholder="Misal: Anti-Root pilih mode Hard, Anti-Screenshot khusus di ExamActivity..." class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sg-cyan"></textarea>
+                </div>
+
+                <!-- Ringkasan Harga -->
+                <div class="p-3.5 rounded-2xl bg-sg-bg border border-sg-border flex items-center justify-between">
+                    <div>
+                        <div data-i18n="modal_total_label" class="text-xs text-slate-400">Tarif Jasa (1x Proteksi APK/AAB)</div>
+                        <div data-i18n="modal_total_sub" class="text-[11px] font-mono text-sg-teal">Bebas pilih fitur + 1x gratis penyesuaian</div>
+                    </div>
+                    <div class="text-2xl font-black font-mono text-white">$10</div>
+                </div>
+
+                <!-- Tombol Kirim Order -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" onclick="submitOrder('whatsapp')" class="shimmer-btn w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-sg-teal text-white font-bold text-sm hover:brightness-110 transition-all">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        <span data-i18n="modal_wa">Order via WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="submitOrder('telegram')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-sg-blue to-sg-electric text-white font-bold text-sm hover:brightness-110 transition-all">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        <span data-i18n="modal_tg">Order via Telegram</span>
+                    </button>
+                </div>
+
+                <button type="button" onclick="copyOrderText()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sg-card border border-sg-border text-xs font-bold text-slate-300 hover:border-sg-cyan hover:text-white transition-all">
+                    <svg class="w-4 h-4 text-sg-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span data-i18n="modal_copy">Salin Format Order ke Clipboard</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFIKASI KUSTOM (PENGGANTI alert())                           -->
+    <!-- ===================================================================== -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-sg-card border border-sg-cyan/50 text-white text-xs sm:text-sm font-semibold shadow-2xl">
+        <span class="w-2 h-2 rounded-full bg-sg-teal"></span>
+        <span id="toastMessage">Notifikasi</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: DWIBAHASA (ID & EN), 21 FITUR, TERMINAL, ORDER & CANVAS   -->
+    <!-- ===================================================================== -->
+    <script>
+        // =====================================================================
+        // KONFIGURASI KONTAK ORDER RIANFA DEV (GANTI DENGAN KONTAK ASLI ANDA)
+        // =====================================================================
+        const ORDER_CONFIG = {
+            creator: 'RianFa Dev',
+            whatsappNumber: '6281234567890',   // Ganti dengan nomor WhatsApp Anda (awalan 62)
+            telegramUsername: 'RianFaDev',     // Ganti dengan username Telegram Anda tanpa @
+            priceUsd: '$10'
+        };
+
+        let currentLang = 'id';
+        let activeFeatureFilter = 'all';
+
+        // =====================================================================
+        // KAMUS DWIBAHASA LENGKAP (INDONESIA & ENGLISH YANG BAIK DAN BENAR)
+        // =====================================================================
+        const I18N = {
+            id: {
+                page_title: 'Sunda Glitch — Jasa Proteksi APK & AAB by RianFa Dev',
+                nav_how: 'Cara Order',
+                nav_advantages: 'Kelebihan',
+                nav_features: '21 Fitur',
+                nav_pricing: 'Harga $10',
+                nav_faq: 'FAQ',
+                nav_order_btn: 'Order $10',
+                nav_mob_how: 'Cara Kerja & Alur Order',
+                nav_mob_advantages: 'Kelebihan & Manfaat',
+                nav_mob_features: '21 Fitur Proteksi',
+                nav_mob_pricing: 'Jasa Proteksi ($10)',
+                nav_mob_faq: 'Pertanyaan Umum (FAQ)',
+                hero_badge: 'JASA PROTEKSI APK & AAB // OLEH RIANFA DEV',
+                hero_subtitle: 'Jasa Proteksi APK & AAB Anti-Modder',
+                hero_desc: 'Layanan <strong class="text-white">jasa pengamanan file aplikasi Android</strong> (bukan penjualan aplikasi Sunda Glitch). Anda cukup mengirimkan file <span class="text-sg-cyan font-semibold">.APK</span> atau <span class="text-sg-teal font-semibold">.AAB</span>, lalu bebas memilih sendiri fitur mana saja dari <strong class="text-white">21 lapisan keamanan</strong> — hanya <strong class="text-white">$10 per proteksi</strong>.',
+                hero_cta_order: 'Order Jasa Proteksi — $10',
+                hero_cta_features: 'Lihat 21 Fitur',
+                stat_modules: 'Modul Pilihan',
+                stat_enc: 'Enkripsi DEX GCM',
+                stat_price: 'Per 1x Jasa Proteksi',
+                hero_creator_label: 'Dibuat & Dikelola oleh',
+                term_title: 'Logs // Simulasi Proteksi Langsung',
+                term_replay: 'Ulangi',
+                term_mode_val: 'Play-Store-Safe',
+                term_status_val: 'Anti-Tamper Aktif',
+                how_badge: 'ALUR LAYANAN JASA',
+                how_title: 'Cara Kerja Jasa Proteksi <span class="text-sg-cyan">$10</span>',
+                how_sub: 'Kami menyediakan layanan proteksi per file (bukan menjual aplikasi Sunda Glitch). Cukup kirim file APK/AAB Anda lalu pilih fitur yang diinginkan:',
+                step1_title: 'Kirim File APK / AAB Anda',
+                step1_desc: 'Kirim berkas build aplikasi jadi Anda (.apk atau .aab) kepada kami via WhatsApp atau Telegram — tanpa perlu menyerahkan source code.',
+                step2_title: 'Pilih Fitur Proteksi Sendiri',
+                step2_desc: 'Setelah file diterima, Anda bebas memilih fitur mana saja dari 21 modul keamanan (Anti-Root, Anti-Hook, Anti-Screenshot, Play-Safe, dll.).',
+                step3_title: 'Diproses & Siap Rilis ($10)',
+                step3_desc: 'RianFa Dev memproses proteksi dan mengirimkan kembali file yang telah diamankan & ditandatangani. File asli langsung dihapus demi privasi.',
+                adv_badge: 'KELEBIHAN & MANFAAT',
+                adv_title: 'Kenapa Memilih Jasa <span class="text-sg-cyan">Sunda Glitch</span>?',
+                adv_sub: 'Dirancang oleh RianFa Dev untuk menangkis alat modder masa kini—ringan dijalankan serta aman untuk distribusi lokal maupun Google Play Store.',
+                adv1_title: 'Enkripsi AES-256-GCM di Memori',
+                adv1_desc: 'Class DEX utama disembunyikan dan dienkripsi AES-256-GCM ke folder assets/, lalu didekripsi langsung di RAM tanpa menyisakan file DEX terbuka di penyimpanan.',
+                adv2_title: '100% Mendukung APK & AAB',
+                adv2_desc: 'Otomatis mengenali format target: mode ketat byte-for-byte untuk rilis APK langsung, serta mode Play-Store-Safe (Play-Aware pairip) untuk unggah AAB ke Play Console.',
+                adv3_title: 'Tanpa Ubah Source Code',
+                adv3_desc: 'Cukup kirim file APK atau AAB jadi Anda. Tidak perlu integrasi SDK rumit atau membongkar proyek Android Studio, Flutter, Unity, maupun Kodular Anda.',
+                adv4_title: 'Lawan Alat Modder Populer',
+                adv4_desc: 'Efektif menangkal MT Manager, NP Manager, ApkSignatureKiller, Lucky Patcher, Frida, LSPosed, HttpCanary, Reqable, PCAPdroid, VMOS, hingga BlueStacks & Cloud Phone.',
+                adv5_title: 'Ringan, Cepat & Stabil',
+                adv5_desc: 'Dilengkapi opsi kompresi DEX Packing (None / Compress / Recompress) serta filter class konservatif agar aplikasi tetap mulus dibuka di semua spesifikasi HP.',
+                adv6_title: 'Amankan Pendapatan & Bisnis',
+                adv6_desc: 'Mencegah kebocoran API/Firebase, menghentikan bypass fitur VIP/langganan, serta melindungi aplikasi ujian (Exam) dari screenshot, rekam layar, dan jendela melayang.',
+                feat_badge: 'ARSITEKTUR 21 LAPIS KEAMANAN',
+                feat_title: 'Pilih Fitur dari <span class="text-sg-cyan">21 Modul Proteksi</span>',
+                feat_sub: 'Setelah mengirimkan file APK atau AAB, Anda bebas memilih kombinasi modul mana saja yang ingin diaktifkan pada aplikasi Anda.',
+                tab_all: 'Semua (21)',
+                tab_core: 'Enkripsi & Obfuskasi',
+                tab_integrity: 'Integritas & Anti-Edit',
+                tab_runtime: 'Anti-Analisis & Runtime',
+                tab_privacy: 'Privasi, Store & Aksi',
+                price_badge: 'TARIF JASA TRANSPARAN',
+                price_title: 'Satu Harga Jasa, Bebas Pilih Fitur',
+                price_sub: 'Kami menjual layanan jasa proteksi per file APK/AAB (bukan aplikasi Sunda Glitch). Kirim file Anda, tentukan fiturnya, dan bayar hanya $10 per proteksi.',
+                price_notice: '<strong class="text-white">Catatan Layanan:</strong> Harga <strong class="text-sg-cyan">$10</strong> adalah untuk <strong class="text-white">jasa 1x proteksi file APK/AAB Anda</strong> (bukan pembelian aplikasi Sunda Glitch). Anda kirim file aplikasi, lalu bebas memilih fitur proteksi yang diinginkan.',
+                price_tag: 'JASA PROTEKSI PER FILE',
+                price_plan_name: 'Single App Protection Service',
+                price_plan_sub: 'Kirim 1 file APK / AAB Anda & pilih sendiri fitur proteksinya',
+                price_per: '/ 1x proteksi',
+                price_idr: '± Rp160.000 (Sekali Bayar per Build)',
+                ben_1: 'Kirim file <strong>.APK atau .AAB</strong>, lalu bebas pilih kombinasi dari <strong>21 fitur</strong>',
+                ben_2: 'Mendukung rilis <strong>APK langsung</strong> maupun <strong>AAB Play-Store-Safe</strong>',
+                ben_3: 'Ditandatangani ulang (<strong>Signing Keystore</strong>) rapi &amp; langsung siap rilis',
+                ben_4: 'Konsultasi pemilihan fitur aman langsung bersama <strong>RianFa Dev</strong>',
+                ben_5: '<strong>Gratis 1x penyesuaian</strong> filter class apabila diperlukan setelah tes',
+                ben_6: '<strong>Privasi 100% terjaga</strong> — file Anda langsung dihapus setelah selesai',
+                price_cta: 'Order Jasa Proteksi — $10',
+                price_fast: 'Proses cepat & responsif',
+                faq_badge: 'TANYA JAWAB (FAQ)',
+                faq_title: 'Pertanyaan yang Sering Diajukan',
+                faq1_q: 'Apakah harga $10 untuk membeli aplikasi Sunda Glitch atau jasa proteksi?',
+                faq1_a: 'Harga <strong class="text-slate-200">$10 adalah untuk layanan jasa proteksi per 1 file APK atau AAB</strong> (kami tidak menjual aplikasi Sunda Glitch). Anda cukup mengirimkan file APK/AAB Anda, lalu memilih sendiri fitur proteksi mana saja yang ingin diaktifkan.',
+                faq2_q: 'Apakah hasil proteksi aman diunggah ke Google Play Store?',
+                faq2_a: 'Ya, sangat aman. Sunda Glitch mendukung mode otomatis <strong class="text-slate-200">Play-Store-Safe</strong> untuk file <code class="text-sg-cyan">.aab</code>, termasuk kompatibilitas Play App Signing, pairip-aware, dan Protect Play Store tanpa ribet input SHA-256.',
+                faq3_q: 'Apakah saya perlu mengirimkan source code aplikasi?',
+                faq3_a: 'Tidak perlu sama sekali. Cukup kirim file build jadi (<code class="text-sg-cyan">.apk</code> atau <code class="text-sg-cyan">.aab</code>). Source code proyek Anda tetap aman 100% di perangkat Anda sendiri.',
+                faq4_q: 'Apakah aplikasi akan menjadi lambat setelah diproteksi?',
+                faq4_a: 'Tidak. Sunda Glitch memakai pemuatan DEX di memori yang ringan dengan pilihan <strong class="text-slate-200">DEX Packing (Compress)</strong> yang seimbang, sehingga aplikasi tetap cepat dibuka dan mulus di semua spesifikasi Android.',
+                footer_tagline: 'Jasa Proteksi APK & AAB Android • Obfuskasi • Runtime Guard',
+                footer_created: 'Dibuat oleh',
+                modal_title: 'Order Jasa Proteksi Sunda Glitch',
+                modal_sub: 'Kirim APK/AAB Anda & Pilih Fitur — $10 / Proteksi',
+                modal_info: '<strong class="text-sg-cyan">Info:</strong> Layanan ini adalah <strong class="text-white">jasa proteksi per file</strong>. Setelah menekan tombol order, kirimkan file <strong class="text-white">.APK / .AAB</strong> Anda ke <strong class="text-white">RianFa Dev</strong> melalui chat.',
+                modal_app_label: 'Nama Aplikasi / Proyek',
+                modal_app_ph: 'Contoh: MyExam Pro / Aplikasi Toko',
+                modal_format_label: 'Format File yang Akan Dikirim',
+                opt_apk: 'APK (Rilis Langsung)',
+                opt_aab: 'AAB (Google Play Store)',
+                opt_consult: 'Belum Yakin / Konsultasi',
+                modal_action_label: 'Detection Action',
+                opt_fc: 'Force Close (Silent)',
+                opt_alert: 'Show Warning (Alert Dialog)',
+                modal_pick_label: 'Pilih Fitur Proteksi yang Diinginkan',
+                modal_btn_rec: 'Rekomendasi',
+                modal_btn_all: 'Semua',
+                modal_btn_clear: 'Reset',
+                modal_notes_label: 'Catatan Tambahan (Opsional)',
+                modal_notes_ph: 'Misal: Anti-Root pilih mode Hard, Anti-Screenshot khusus di ExamActivity...',
+                modal_total_label: 'Tarif Jasa (1x Proteksi APK/AAB)',
+                modal_total_sub: 'Bebas pilih fitur + 1x gratis penyesuaian',
+                modal_wa: 'Order via WhatsApp',
+                modal_tg: 'Order via Telegram',
+                modal_copy: 'Salin Format Order ke Clipboard',
+                toast_need_app: 'Isi Nama Aplikasi terlebih dahulu sebelum order.',
+                toast_open_wa: 'Membuka WhatsApp untuk mengirim order & file APK/AAB...',
+                toast_open_tg: 'Membuka Telegram untuk mengirim order & file APK/AAB...',
+                toast_copied: 'Format order berhasil disalin ke clipboard!',
+                toast_copy_fail: 'Gagal menyalin otomatis. Silakan kirim lewat WhatsApp/Telegram.',
+                toast_lang: 'Bahasa diubah ke Indonesia.'
+            },
+            en: {
+                page_title: 'Sunda Glitch — Android APK & AAB Protection Service by RianFa Dev',
+                nav_how: 'How It Works',
+                nav_advantages: 'Benefits',
+                nav_features: '21 Features',
+                nav_pricing: 'Pricing $10',
+                nav_faq: 'FAQ',
+                nav_order_btn: 'Order $10',
+                nav_mob_how: 'How It Works & Order Flow',
+                nav_mob_advantages: 'Advantages & Benefits',
+                nav_mob_features: '21 Protection Features',
+                nav_mob_pricing: 'Protection Service ($10)',
+                nav_mob_faq: 'Frequently Asked Questions',
+                hero_badge: 'APK & AAB PROTECTION SERVICE // BY RIANFA DEV',
+                hero_subtitle: 'Anti-Modder APK & AAB Protection Service',
+                hero_desc: 'A dedicated <strong class="text-white">Android app protection service</strong> (not selling the Sunda Glitch application itself). Simply send us your <span class="text-sg-cyan font-semibold">.APK</span> or <span class="text-sg-teal font-semibold">.AAB</span> file, then freely choose any combination from <strong class="text-white">21 security layers</strong> — just <strong class="text-white">$10 per protection</strong>.',
+                hero_cta_order: 'Order Protection — $10',
+                hero_cta_features: 'Explore 21 Features',
+                stat_modules: 'Selectable Modules',
+                stat_enc: 'GCM DEX Encryption',
+                stat_price: 'Per Single Protection',
+                hero_creator_label: 'Created & Maintained by',
+                term_title: 'Logs // Live Shield Simulation',
+                term_replay: 'Replay',
+                term_mode_val: 'Play-Store-Safe',
+                term_status_val: 'Anti-Tamper Active',
+                how_badge: 'SERVICE WORKFLOW',
+                how_title: 'How the <span class="text-sg-cyan">$10</span> Protection Service Works',
+                how_sub: 'We provide a per-file protection service (we do not sell the Sunda Glitch tool). Just send your APK/AAB file and pick the features you want:',
+                step1_title: 'Send Your APK / AAB File',
+                step1_desc: 'Send your compiled Android build (.apk or .aab) directly via WhatsApp or Telegram — no source code required.',
+                step2_title: 'Choose Your Protection Features',
+                step2_desc: 'Once we receive your file, freely select any modules from our 21 security layers (Anti-Root, Anti-Hook, Anti-Screenshot, Play-Safe, etc.).',
+                step3_title: 'Protected & Ready to Release ($10)',
+                step3_desc: 'RianFa Dev secures, signs, and delivers your protected build back to you. Original files are deleted immediately after completion.',
+                adv_badge: 'ADVANTAGES & BENEFITS',
+                adv_title: 'Why Choose <span class="text-sg-cyan">Sunda Glitch</span> Service?',
+                adv_sub: 'Engineered by RianFa Dev to counter modern modding tools—lightweight at runtime and fully compatible with both direct distribution and Google Play.',
+                adv1_title: 'In-Memory AES-256-GCM Encryption',
+                adv1_desc: 'Core DEX classes are hidden and encrypted with AES-256-GCM inside assets/, then decrypted directly in RAM without leaving plaintext DEX files on disk.',
+                adv2_title: '100% APK & AAB Support',
+                adv2_desc: 'Automatically adapts to your target format: strict byte-for-byte sealing for direct APK releases, and Play-Store-Safe (pairip-aware) mode for AAB uploads.',
+                adv3_title: 'Zero Source Code Changes',
+                adv3_desc: 'Just send your finished APK or AAB build. No complex SDK integration or rebuilding required for Android Studio, Flutter, Unity, or Kodular projects.',
+                adv4_title: 'Defends Against Popular Mod Tools',
+                adv4_desc: 'Effectively blocks MT Manager, NP Manager, ApkSignatureKiller, Lucky Patcher, Frida, LSPosed, HttpCanary, Reqable, PCAPdroid, VMOS, BlueStacks & Cloud Phones.',
+                adv5_title: 'Fast, Lightweight & Stable',
+                adv5_desc: 'Includes configurable DEX Packing (None / Compress / Recompress) and conservative class filtering so your app launches smoothly across all Android devices.',
+                adv6_title: 'Protect Revenue & Business Logic',
+                adv6_desc: 'Prevents API/Firebase credential leaks, stops VIP/subscription bypasses, and shields exam or premium apps from screenshots, screen recording, and overlays.',
+                feat_badge: '21-LAYER SECURITY ARCHITECTURE',
+                feat_title: 'Choose From <span class="text-sg-cyan">21 Protection Modules</span>',
+                feat_sub: 'After sending your APK or AAB file, you have full control to pick whichever independent security modules best fit your application.',
+                tab_all: 'All (21)',
+                tab_core: 'Encryption & Obfuscation',
+                tab_integrity: 'Integrity & Anti-Tamper',
+                tab_runtime: 'Anti-Analysis & Runtime',
+                tab_privacy: 'Privacy, Store & Action',
+                price_badge: 'TRANSPARENT SERVICE PRICING',
+                price_title: 'One Flat Fee, Pick Any Features',
+                price_sub: 'We offer a per-file APK/AAB protection service (not selling the Sunda Glitch app). Send your build, select your features, and pay just $10 per protection.',
+                price_notice: '<strong class="text-white">Service Notice:</strong> The <strong class="text-sg-cyan">$10</strong> fee is for <strong class="text-white">1x protection service for your APK/AAB file</strong> (not purchasing the Sunda Glitch application). You send your app file and choose the exact protection features you want.',
+                price_tag: 'PER-FILE PROTECTION SERVICE',
+                price_plan_name: 'Single App Protection Service',
+                price_plan_sub: 'Send 1 APK / AAB file & customize your own protection modules',
+                price_per: '/ protection',
+                price_idr: 'One-time payment per build (~Rp160,000)',
+                ben_1: 'Send your <strong>.APK or .AAB</strong> file &amp; freely pick from <strong>21 security modules</strong>',
+                ben_2: 'Supports both <strong>direct APK releases</strong> and <strong>Play-Store-Safe AABs</strong>',
+                ben_3: 'Cleanly re-signed (<strong>Signing Keystore</strong>) and ready to install or upload',
+                ben_4: 'Direct safe-preset consultation with <strong>RianFa Dev</strong>',
+                ben_5: '<strong>1x free filter adjustment</strong> if any class exclusion is needed after testing',
+                ben_6: '<strong>100% strict privacy</strong> — your files are permanently deleted once delivered',
+                price_cta: 'Order Protection Service — $10',
+                price_fast: 'Fast & responsive turnaround',
+                faq_badge: 'FAQ',
+                faq_title: 'Frequently Asked Questions',
+                faq1_q: 'Does $10 buy the Sunda Glitch app or a protection service?',
+                faq1_a: 'The <strong class="text-slate-200">$10 fee is for a single protection service per APK or AAB file</strong> (we do not sell the Sunda Glitch app). You send us your APK/AAB file and freely choose which protection features you would like enabled.',
+                faq2_q: 'Is the protected file safe to upload to Google Play Store?',
+                faq2_a: 'Yes, completely safe. Sunda Glitch automatically uses <strong class="text-slate-200">Play-Store-Safe</strong> mode for <code class="text-sg-cyan">.aab</code> bundles, including Play App Signing compatibility, pairip-awareness, and no-SHA256 Play Store Integrity checks.',
+                faq3_q: 'Do I need to share my application source code?',
+                faq3_a: 'Not at all. Simply send your compiled build file (<code class="text-sg-cyan">.apk</code> or <code class="text-sg-cyan">.aab</code>). Your source code stays 100% private on your own machine.',
+                faq4_q: 'Will my app become slow after protection?',
+                faq4_a: 'No. Sunda Glitch uses optimized in-memory DEX loading along with balanced <strong class="text-slate-200">DEX Packing (Compress)</strong>, keeping startup fast and responsive across low-end and flagship Android devices.',
+                footer_tagline: 'Android APK & AAB Protection Service • Obfuscation • Runtime Guard',
+                footer_created: 'Created by',
+                modal_title: 'Order Sunda Glitch Protection Service',
+                modal_sub: 'Send Your APK/AAB & Pick Features — $10 / Protection',
+                modal_info: '<strong class="text-sg-cyan">Info:</strong> This is a <strong class="text-white">per-file protection service</strong>. After clicking order, please send your <strong class="text-white">.APK / .AAB</strong> file to <strong class="text-white">RianFa Dev</strong> via chat.',
+                modal_app_label: 'App / Project Name',
+                modal_app_ph: 'e.g., MyExam Pro / Store App',
+                modal_format_label: 'Target File Format You Will Send',
+                opt_apk: 'APK (Direct Release)',
+                opt_aab: 'AAB (Google Play Store)',
+                opt_consult: 'Not Sure / Consult First',
+                modal_action_label: 'Detection Action',
+                opt_fc: 'Force Close (Silent)',
+                opt_alert: 'Show Warning (Alert Dialog)',
+                modal_pick_label: 'Select Desired Protection Features',
+                modal_btn_rec: 'Recommended',
+                modal_btn_all: 'All',
+                modal_btn_clear: 'Clear',
+                modal_notes_label: 'Additional Notes (Optional)',
+                modal_notes_ph: 'e.g., Set Anti-Root to Hard mode, apply Anti-Screenshot only on ExamActivity...',
+                modal_total_label: 'Service Fee (1x APK/AAB Protection)',
+                modal_total_sub: 'Custom feature selection + 1x free adjustment',
+                modal_wa: 'Order via WhatsApp',
+                modal_tg: 'Order via Telegram',
+                modal_copy: 'Copy Order Summary to Clipboard',
+                toast_need_app: 'Please enter your App / Project Name before ordering.',
+                toast_open_wa: 'Opening WhatsApp to send your order & APK/AAB file...',
+                toast_open_tg: 'Opening Telegram to send your order & APK/AAB file...',
+                toast_copied: 'Order summary copied to clipboard!',
+                toast_copy_fail: 'Unable to copy automatically. Please order via WhatsApp or Telegram.',
+                toast_lang: 'Language switched to English.'
+            }
+        };
+
+        // =====================================================================
+        // DATA LENGKAP 21 FITUR SUNDA GLITCH (DWIBAHASA ID & EN)
+        // =====================================================================
+        const FEATURES_DATA = [
+            {
+                id: 1, cat: 'core', badge: 'APK / AAB', rec: true,
+                title: 'Target File (APK / AAB)',
+                desc_id: 'Pemindaian otomatis struktur DEX, daftar class, dan seluruh Activity dari berkas APK maupun Android App Bundle (AAB).',
+                desc_en: 'Automatically inspects DEX structures, class hierarchies, and Activities from both APK and Android App Bundle (AAB) files.'
+            },
+            {
+                id: 2, cat: 'core', badge: 'SIGNING', rec: true,
+                title: 'Signing Keystore',
+                desc_id: 'Penandatanganan ulang aplikasi dengan Keystore JKS/P12/BKS terverifikasi lengkap dengan pembacaan sidik jari SHA-256.',
+                desc_en: 'Re-signs your protected build cleanly using verified JKS, P12, or BKS keystores with full SHA-256 certificate verification.'
+            },
+            {
+                id: 3, cat: 'core', badge: 'AES-256', rec: true,
+                title: 'Encryption Filter (Plaintext)',
+                desc_id: 'Pilih class inti yang tetap terbuka agar kompatibel, sementara seluruh class lainnya disembunyikan & dienkripsi AES-256-GCM ke folder assets/.',
+                desc_en: 'Keep critical framework classes plaintext for full stability while hiding and encrypting all core classes with AES-256-GCM into assets/.'
+            },
+            {
+                id: 4, cat: 'core', badge: 'OBFUSCATE', rec: true,
+                title: 'Obfuscation & ARSC Protection',
+                desc_id: 'Strip Debug Info, String Protection, Control-Flow, Hide Access (Reflection), Resource Confusion (res/r/), & Encrypt resources.arsc anti-edit.',
+                desc_en: 'Strips debug metadata, encrypts bytecode strings, adds control-flow & reflection hiding, flattens res/r/, and locks resources.arsc against editing.'
+            },
+            {
+                id: 5, cat: 'core', badge: 'RAM GUARD', rec: true,
+                title: 'Anti-Dump & DEX Hardening',
+                desc_id: 'Memperkeras dekripsi InMemoryDexClassLoader dengan Wipe Heap Buffers & Kunci AES serta Pre-Load Anti-Debug (TracerPid).',
+                desc_en: 'Hardens InMemoryDexClassLoader decryption by immediately wiping heap buffers and AES keys from RAM plus pre-load TracerPid checks.'
+            },
+            {
+                id: 6, cat: 'integrity', badge: 'PACK-TIME', rec: true,
+                title: 'Manifest Hardening',
+                desc_id: 'Memaksa atribut celah keamanan manifest (allowBackup, debuggable, testOnly, usesCleartextTraffic) ke false dengan 0% beban runtime.',
+                desc_en: 'Enforces secure manifest flags (allowBackup, debuggable, testOnly, usesCleartextTraffic = false) at pack time with zero runtime overhead.'
+            },
+            {
+                id: 7, cat: 'integrity', badge: '5 MODULES', rec: true,
+                title: 'Protect File Integrity',
+                desc_id: 'Kunci SHA-256 pada 5 area inti: Native Libs (.so), folder assets/, AndroidManifest.xml, res/ & resources.arsc, serta outer classes.dex.',
+                desc_en: 'Locks SHA-256 hashes across 5 core areas: native libs (.so), assets/, AndroidManifest.xml, res/ & resources.arsc, and outer classes.dex.'
+            },
+            {
+                id: 8, cat: 'integrity', badge: '6 LAYERS', rec: true,
+                title: 'Anti-Kill Signature',
+                desc_id: 'Deteksi 6 lapis pembobolan tanda tangan oleh MT Manager, NP Manager, ApkSignatureKiller, & Native IO Redirect tanpa input SHA-256.',
+                desc_en: '6-layer detection against MT Manager, NP Manager, ApkSignatureKiller, and Native IO Redirect signature bypasses—no SHA-256 input needed.'
+            },
+            {
+                id: 9, cat: 'integrity', badge: 'MULTI-SHA', rec: false,
+                title: 'Runtime Security Checks',
+                desc_id: 'Verifikasi sertifikat Multi-SHA-256 (mendukung lokal + Google Play App Signing) serta pengecekan integritas payload terenkripsi & Stub.',
+                desc_en: 'Verifies Multi-SHA-256 signing certificates (local + Play App Signing) alongside encrypted payload and Stub loader integrity checks.'
+            },
+            {
+                id: 10, cat: 'privacy', badge: 'EXAM MODE', rec: false,
+                title: 'Anti-Screenshot & Screen Record',
+                desc_id: 'Blokir tangkapan layar dan rekam layar secara selektif per-Activity (misal khusus halaman ujian/konten VIP) 100% senyap.',
+                desc_en: 'Silently blocks screenshots and screen recording on specific Activities of your choice (ideal for exam screens or paid content).'
+            },
+            {
+                id: 11, cat: 'privacy', badge: 'SILENT', rec: false,
+                title: 'Hide Activity',
+                desc_id: 'Sembunyikan nama Activity dari pencatat aktivitas (Current Activity) dan redam status jendela melayang (overlay) pada Android 12+.',
+                desc_en: 'Conceals active Activity names from accessibility activity trackers and hides floating overlay windows on Android 12+ silently.'
+            },
+            {
+                id: 12, cat: 'runtime', badge: '7 LAYERS', rec: false,
+                title: 'Anti-Container (Cloner & VM)',
+                desc_id: 'Memblokir Parallel Space, Dual Space, App Cloner, VirtualApp, VMOS, X8 Sandbox, VPhoneGaGa, F1 VM, hingga Island/Shelter.',
+                desc_en: 'Blocks Parallel Space, Dual Space, App Cloner, VirtualApp, VMOS, X8 Sandbox, VPhoneGaGa, F1 VM, and Island/Shelter containers.'
+            },
+            {
+                id: 13, cat: 'runtime', badge: 'WATCHDOG', rec: true,
+                title: 'Anti-Debug',
+                desc_id: 'Menangkal debugger Java/JDWP, ptrace, IDA Pro (port 23946), GDB/LLDB, Watchdog late-attach, plus opsi blokir ADB & Opsi Pengembang.',
+                desc_en: 'Blocks JDWP debuggers, native ptrace, IDA Pro (port 23946), GDB/LLDB, late-attach watchdog, plus optional ADB & Developer Options blocking.'
+            },
+            {
+                id: 14, cat: 'runtime', badge: 'HARDWARE', rec: false,
+                title: 'Anti-Emulator PC & Cloud Phone',
+                desc_id: 'Blokir BlueStacks, LDPlayer, Nox, MEmu, MuMu, WSA, Redfinger, UGPhone, & LDCloud dengan perlindungan anti-false-positive Custom ROM.',
+                desc_en: 'Blocks PC emulators (BlueStacks, LDPlayer, Nox, MEmu, WSA) & cloud phones (Redfinger, UGPhone, LDCloud) with Custom ROM false-positive safety.'
+            },
+            {
+                id: 15, cat: 'runtime', badge: 'ANTI-HOOK', rec: true,
+                title: 'Anti-Hook & Anti-LogFox',
+                desc_id: 'Deteksi Frida, LSPosed, LSPatch, Dobby, SandHook + Watchdog 4 detik, serta Silent Mode pembungkam Logcat/LogFox dari bytecode.',
+                desc_en: 'Detects Frida, LSPosed, LSPatch, Dobby & SandHook with a 4-second watchdog, plus Silent Mode to mute Logcat/LogFox output.'
+            },
+            {
+                id: 16, cat: 'runtime', badge: 'NETWORK', rec: false,
+                title: 'Anti-MITM & Anti-VPN',
+                desc_id: 'Lindungi trafik API & Firebase dari HttpCanary, Reqable, PCAPdroid, Charles, dan Burp Suite lewat blokir Proxy, User CA, & VPN.',
+                desc_en: 'Protects API and Firebase traffic from HttpCanary, Reqable, PCAPdroid, Charles, and Burp Suite by blocking Proxies, User CAs, and VPNs.'
+            },
+            {
+                id: 17, cat: 'runtime', badge: 'MEDIUM / HARD', rec: false,
+                title: 'Anti-Root',
+                desc_id: 'Pilihan mode Medium (standar) atau Hard (Anti-Hide: TEE KeyStore Attestation, Bootloader, SELinux, KSU/SukiSU/APatch).',
+                desc_en: 'Choose between Medium (standard) or Hard (Anti-Hide: TEE KeyStore Attestation, unlocked bootloader, SELinux, KernelSU/APatch detection).'
+            },
+            {
+                id: 18, cat: 'privacy', badge: 'PLAY-SAFE', rec: false,
+                title: 'Protect Play Store',
+                desc_id: 'Play Store Install Check (tolak sideload APK) & Integrity Check 5 lapis tanpa perlu input SHA-256 (mendukung Testing & Production).',
+                desc_en: 'Enforces official Google Play Store installation (blocks sideloading) plus 5-layer no-SHA256 integrity checks for Testing & Production.'
+            },
+            {
+                id: 19, cat: 'privacy', badge: 'BILLING', rec: false,
+                title: 'Protect Subscribetion',
+                desc_id: 'Mengamankan transaksi & langganan Google Play dari Lucky Patcher, Modded Play Store, hook Purchase/BillingResult, dan memory cheat.',
+                desc_en: 'Guards Google Play in-app purchases and subscriptions against Lucky Patcher, Modded Play Store, BillingClient hooks, and memory cheats.'
+            },
+            {
+                id: 20, cat: 'privacy', badge: 'ACTION', rec: true,
+                title: 'Detection Action',
+                desc_id: 'Pilih reaksi saat ancaman terdeteksi: Force Close (Silent) tanpa jejak atau Show Warning (Alert Dialog) dengan rincian pemicu.',
+                desc_en: 'Choose how the app reacts upon threat detection: silent Force Close without clues, or Show Warning (Alert Dialog) detailing triggered checks.'
+            },
+            {
+                id: 21, cat: 'core', badge: 'PACKING', rec: true,
+                title: 'DEX Packing',
+                desc_id: 'Tiga mode pengemasan payload DEX: None (tercepat), Compress (rekomendasi seimbang), hingga Recompress (ukuran terkecil).',
+                desc_en: 'Three DEX payload packing modes: None (fastest launch), Compress (recommended balanced size), or Recompress (smallest output).'
+            }
+        ];
+
+        // =====================================================================
+        // SIMULASI LOG TERMINAL DWIBAHASA
+        // =====================================================================
+        const DEMO_LOGS = {
+            id: [
+                { text: '[00:01] File klien diterima: AppRelease.aab (Play-Store-Safe)', cls: 'text-sg-cyan' },
+                { text: '[00:02] Memindai 1.842 class DEX & 19 Activity...', cls: 'text-slate-300' },
+                { text: '[00:03] Encryption Filter: 1.514 class -> AES-256-GCM assets/', cls: 'text-emerald-300' },
+                { text: '[00:04] Obfuscation: String Protection + ARSC Anti-Edit OK', cls: 'text-emerald-300' },
+                { text: '[00:05] Protect File Integrity: .so / assets / manifest / res / dex', cls: 'text-emerald-300' },
+                { text: '[00:06] Inject Modul Pilihan: Anti-Hook, Anti-MITM, Anti-Root Hard', cls: 'text-sg-cyan' },
+                { text: '[00:07] DEX Packing: Compress (DEFLATE Lv.6) selesai', cls: 'text-emerald-300' },
+                { text: '[00:08] Signing Keystore SHA-256 terverifikasi ✓', cls: 'text-sg-teal font-bold' },
+                { text: '[00:09] SELESAI (Sunda Glitch by RianFa Dev) — File siap rilis!', cls: 'text-white font-bold' }
+            ],
+            en: [
+                { text: '[00:01] Client file received: AppRelease.aab (Play-Store-Safe)', cls: 'text-sg-cyan' },
+                { text: '[00:02] Scanning 1,842 DEX classes & 19 Activities...', cls: 'text-slate-300' },
+                { text: '[00:03] Encryption Filter: 1,514 classes -> AES-256-GCM assets/', cls: 'text-emerald-300' },
+                { text: '[00:04] Obfuscation: String Protection + ARSC Anti-Edit OK', cls: 'text-emerald-300' },
+                { text: '[00:05] Protect File Integrity: .so / assets / manifest / res / dex', cls: 'text-emerald-300' },
+                { text: '[00:06] Injecting Selected Modules: Anti-Hook, Anti-MITM, Anti-Root', cls: 'text-sg-cyan' },
+                { text: '[00:07] DEX Packing: Compress (DEFLATE Lv.6) complete', cls: 'text-emerald-300' },
+                { text: '[00:08] Signing Keystore SHA-256 verified ✓', cls: 'text-sg-teal font-bold' },
+                { text: '[00:09] DONE (Sunda Glitch by RianFa Dev) — Ready to release!', cls: 'text-white font-bold' }
+            ]
+        };
+
+        // =====================================================================
+        // PENGALIH BAHASA (INDONESIA <-> ENGLISH)
+        // =====================================================================
+        function setLanguage(lang, showNotice = true) {
+            currentLang = (lang === 'en') ? 'en' : 'id';
+            const dict = I18N[currentLang];
+
+            document.documentElement.lang = currentLang;
+            document.title = dict.page_title;
+
+            // Perbarui teks biasa
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (key && dict[key] !== undefined) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Perbarui teks dengan tag HTML penekanan
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (key && dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // Perbarui placeholder input/textarea
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (key && dict[key] !== undefined) {
+                    el.setAttribute('placeholder', dict[key]);
+                }
+            });
+
+            // Perbarui tampilan tombol ID / EN
+            const btnId = document.getElementById('langBtnId');
+            const btnEn = document.getElementById('langBtnEn');
+            if (btnId && btnEn) {
+                if (currentLang === 'id') {
+                    btnId.className = 'px-2.5 py-1.5 rounded-[9px] bg-sg-electric text-white transition-all';
+                    btnEn.className = 'px-2.5 py-1.5 rounded-[9px] text-slate-400 hover:text-white transition-all';
+                } else {
+                    btnEn.className = 'px-2.5 py-1.5 rounded-[9px] bg-sg-electric text-white transition-all';
+                    btnId.className = 'px-2.5 py-1.5 rounded-[9px] text-slate-400 hover:text-white transition-all';
+                }
+            }
+
+            renderFeatures(activeFeatureFilter);
+            restartTerminalDemo();
+
+            try {
+                localStorage.setItem('sunda_glitch_lang', currentLang);
+            } catch (ignored) {}
+
+            if (showNotice) {
+                showToast(dict.toast_lang);
+            }
+        }
+
+        // =====================================================================
+        // RENDER & FILTER 21 FITUR
+        // =====================================================================
+        function renderFeatures(filterKey) {
+            activeFeatureFilter = filterKey || 'all';
+            const grid = document.getElementById('featuresGrid');
+            if (!grid) return;
+
+            const filtered = activeFeatureFilter === 'all'
+                ? FEATURES_DATA
+                : FEATURES_DATA.filter(item => item.cat === activeFeatureFilter);
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="p-5 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-cyan/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="w-9 h-9 rounded-xl bg-white text-sg-blue flex items-center justify-center font-mono text-xs font-black shadow-sm group-hover:scale-105 transition-transform">
+                                ${String(item.id).padStart(2, '0')}
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-lg bg-sg-blue/25 border border-sg-electric/35 font-mono text-[10px] font-bold text-sg-cyan tracking-wider">
+                                ${item.badge}
+                            </span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-bold text-white leading-snug">
+                            ${item.title}
+                        </h3>
+                        <p class="mt-2 text-xs text-slate-400 leading-relaxed">
+                            ${currentLang === 'en' ? item.desc_en : item.desc_id}
+                        </p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function initFeatureTabs() {
+            const tabs = document.querySelectorAll('.filter-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const key = tab.getAttribute('data-filter') || 'all';
+                    tabs.forEach(btn => {
+                        btn.classList.remove('bg-sg-electric', 'text-white', 'border-sg-electric', 'font-bold');
+                        btn.classList.add('bg-sg-surface', 'text-slate-300', 'border-sg-border', 'font-semibold');
+                    });
+                    tab.classList.remove('bg-sg-surface', 'text-slate-300', 'border-sg-border', 'font-semibold');
+                    tab.classList.add('bg-sg-electric', 'text-white', 'border-sg-electric', 'font-bold');
+                    renderFeatures(key);
+                });
+            });
+            renderFeatures('all');
+        }
+
+        // =====================================================================
+        // CHECKLIST PILIH FITUR DI DALAM MODAL ORDER
+        // =====================================================================
+        function initOrderFeatureChecklist() {
+            const container = document.getElementById('orderFeatureChecklist');
+            if (!container) return;
+
+            // Tampilkan modul proteksi (3..21) agar klien bisa langsung mencentang fitur pilihannya
+            const selectable = FEATURES_DATA.filter(f => f.id >= 3);
+            container.innerHTML = selectable.map(f => `
+                <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-sg-surface/80 border border-sg-border/60 hover:border-sg-cyan/60 cursor-pointer text-[11px] text-slate-200 select-none">
+                    <input type="checkbox" value="${f.title}" class="order-feat-cb accent-[#3B66F5] w-3.5 h-3.5 rounded shrink-0" ${f.rec ? 'checked' : ''}>
+                    <span class="truncate">${f.title}</span>
+                </label>
+            `).join('');
+        }
+
+        function selectRecommendedOrderFeatures() {
+            const recTitles = new Set(FEATURES_DATA.filter(f => f.rec).map(f => f.title));
+            document.querySelectorAll('.order-feat-cb').forEach(cb => {
+                cb.checked = recTitles.has(cb.value);
+            });
+        }
+
+        function toggleAllOrderFeatures(checked) {
+            document.querySelectorAll('.order-feat-cb').forEach(cb => {
+                cb.checked = checked;
+            });
+        }
+
+        function getSelectedOrderFeatures() {
+            const picked = [];
+            document.querySelectorAll('.order-feat-cb:checked').forEach(cb => {
+                picked.push(cb.value);
+            });
+            return picked;
+        }
+
+        // =====================================================================
+        // SIMULASI TERMINAL LOGS SUNDA GLITCH
+        // =====================================================================
+        let terminalTimerIds = [];
+
+        function restartTerminalDemo() {
+            terminalTimerIds.forEach(id => clearTimeout(id));
+            terminalTimerIds = [];
+            const box = document.getElementById('liveTerminal');
+            if (!box) return;
+            box.innerHTML = '';
+
+            const lines = DEMO_LOGS[currentLang] || DEMO_LOGS.id;
+            lines.forEach((line, idx) => {
+                const tid = setTimeout(() => {
+                    const row = document.createElement('div');
+                    row.className = line.cls;
+                    row.textContent = line.text;
+                    box.appendChild(row);
+                    box.scrollTop = box.scrollHeight;
+                }, idx * 480);
+                terminalTimerIds.push(tid);
+            });
+        }
+
+        // =====================================================================
+        // EFEK GLITCH BERKALA & INTERAKTIF PADA JUDUL HERO
+        // =====================================================================
+        function initHeroGlitch() {
+            const el = document.getElementById('heroGlitchWord');
+            if (!el) return;
+            const triggerBurst = () => {
+                el.classList.remove('glitch-burst');
+                void el.offsetWidth;
+                el.classList.add('glitch-burst');
+            };
+            el.addEventListener('click', triggerBurst);
+            setInterval(triggerBurst, 4600);
+        }
+
+        // =====================================================================
+        // MODAL ORDER, SALIN CLIPBOARD, & TOAST
+        // =====================================================================
+        function openOrderModal() {
+            const modal = document.getElementById('orderModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function buildOrderMessage() {
+            const appName = (document.getElementById('orderAppName')?.value || '').trim() || '-';
+            const formatEl = document.getElementById('orderFormat');
+            const formatLabel = formatEl ? formatEl.options[formatEl.selectedIndex].text : 'APK';
+            const actionEl = document.getElementById('orderAction');
+            const actionLabel = actionEl ? actionEl.options[actionEl.selectedIndex].text : 'Force Close (Silent)';
+            const notes = (document.getElementById('orderNotes')?.value || '').trim() || '-';
+            const picked = getSelectedOrderFeatures();
+
+            if (currentLang === 'en') {
+                const featText = picked.length > 0 ? picked.join(', ') : 'Will choose after sending file';
+                return [
+                    'Hello RianFa Dev (Sunda Glitch), I would like to order the APK/AAB Protection Service ($10):',
+                    '',
+                    '• App / Project   : ' + appName,
+                    '• Target Format   : ' + formatLabel,
+                    '• Detection Action: ' + actionLabel,
+                    '• Selected Modules (' + picked.length + '): ' + featText,
+                    '• Service Fee     : ' + ORDER_CONFIG.priceUsd + ' / 1x protection',
+                    '• Notes           : ' + notes,
+                    '',
+                    'I am ready to send my APK/AAB file. Please share payment details. Thank you!'
+                ].join('\n');
+            }
+
+            const featText = picked.length > 0 ? picked.join(', ') : 'Akan dipilih setelah kirim file';
+            return [
+                'Halo RianFa Dev (Sunda Glitch), saya ingin order Jasa Proteksi APK/AAB ($10):',
+                '',
+                '• Nama Aplikasi    : ' + appName,
+                '• Format File      : ' + formatLabel,
+                '• Detection Action : ' + actionLabel,
+                '• Fitur Dipilih (' + picked.length + '): ' + featText,
+                '• Tarif Jasa       : ' + ORDER_CONFIG.priceUsd + ' / 1x proteksi',
+                '• Catatan          : ' + notes,
+                '',
+                'Saya siap mengirimkan file APK/AAB-nya. Mohon info pembayarannya. Terima kasih!'
+            ].join('\n');
+        }
+
+        function submitOrder(channel) {
+            const dict = I18N[currentLang];
+            const appInput = document.getElementById('orderAppName');
+            if (appInput && !appInput.value.trim()) {
+                appInput.focus();
+                showToast(dict.toast_need_app);
+                return;
+            }
+            const msg = buildOrderMessage();
+            const encoded = encodeURIComponent(msg);
+
+            try {
+                if (channel === 'whatsapp') {
+                    window.open('https://wa.me/' + ORDER_CONFIG.whatsappNumber + '?text=' + encoded, '_blank', 'noopener');
+                    showToast(dict.toast_open_wa);
+                } else {
+                    window.open('https://t.me/' + ORDER_CONFIG.telegramUsername + '?text=' + encoded, '_blank', 'noopener');
+                    showToast(dict.toast_open_tg);
+                }
+            } catch (err) {
+                copyOrderText();
+            }
+        }
+
+        function copyOrderText() {
+            const dict = I18N[currentLang];
+            const text = buildOrderMessage();
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(dict.toast_copied);
+            } catch (err) {
+                showToast(dict.toast_copy_fail);
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const box = document.getElementById('toastBox');
+            const label = document.getElementById('toastMessage');
+            if (!box || !label) return;
+            label.textContent = message;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3000);
+        }
+
+        // =====================================================================
+        // MENU MOBILE & FAQ ACCORDION
+        // =====================================================================
+        function initMobileMenu() {
+            const btn = document.getElementById('mobileMenuBtn');
+            const menu = document.getElementById('mobileMenu');
+            if (!btn || !menu) return;
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if (menu) menu.classList.add('hidden');
+        }
+
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const chevron = btn.querySelector('.faq-chevron');
+            if (!content) return;
+            const isHidden = content.classList.contains('hidden');
+            content.classList.toggle('hidden', !isHidden);
+            if (chevron) {
+                chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+        }
+
+        // =====================================================================
+        // SCROLL REVEAL HALUS
+        // =====================================================================
+        function initScrollReveal() {
+            const items = document.querySelectorAll('.reveal-item');
+            if (!('IntersectionObserver' in window)) {
+                items.forEach(el => el.classList.add('revealed'));
+                return;
+            }
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            items.forEach(el => obs.observe(el));
+        }
+
+        // =====================================================================
+        // CANVAS LATAR BELAKANG PARTIKEL & GARIS GLITCH RESPONSIF
+        // =====================================================================
+        function initGlitchCanvas() {
+            const canvas = document.getElementById('glitchBgCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let width = 0;
+            let height = 0;
+            let bars = [];
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+
+                const count = width < 640 ? 14 : 24;
+                bars = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    w: 24 + Math.random() * 90,
+                    h: 1.5 + Math.random() * 2,
+                    vx: (Math.random() > 0.5 ? 1 : -1) * (0.25 + Math.random() * 0.55),
+                    color: Math.random() > 0.45
+                        ? 'rgba(56, 189, 248, 0.22)'
+                        : (Math.random() > 0.35 ? 'rgba(20, 184, 166, 0.22)' : 'rgba(244, 63, 94, 0.16)')
+                }));
+            }
+
+            function drawFrame() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < bars.length; i++) {
+                    const b = bars[i];
+                    b.x += b.vx;
+                    if (b.x > width + 100) b.x = -b.w;
+                    if (b.x < -b.w - 100) b.x = width;
+
+                    ctx.fillStyle = b.color;
+                    ctx.fillRect(b.x, b.y, b.w, b.h);
+                }
+                requestAnimationFrame(drawFrame);
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            requestAnimationFrame(drawFrame);
+        }
+
+        // Tutup modal jika klik area gelap di luar kotak
+        document.getElementById('orderModal')?.addEventListener('click', (e) => {
+            if (e.target && e.target.id === 'orderModal') {
+                closeOrderModal();
+            }
+        });
+
+        // Inisialisasi halaman saat selesai dimuat
+        window.onload = function () {
+            const yearEl = document.getElementById('yearNow');
+            if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+            initFeatureTabs();
+            initOrderFeatureChecklist();
+            initHeroGlitch();
+            initMobileMenu();
+            initScrollReveal();
+            initGlitchCanvas();
+
+            let savedLang = 'id';
+            try {
+                const stored = localStorage.getItem('sunda_glitch_lang');
+                if (stored === 'en' || stored === 'id') savedLang = stored;
+            } catch (ignored) {}
+            setLanguage(savedLang, false);
+        };
+    </script>
+</body>
+</html>
+<!-- ========================================================================= -->
+<!-- AKHIR TAHAP 2 / 2 — SELESAI (public/index.html LENGKAP)                   -->
+<!-- ========================================================================= -->
