@@ -1,14 +1,15 @@
 <!-- ========================================================================= -->
-<!-- TAHAP 1 / 2 — AWAL FILE public/index.html (SUNDA GLITCH by RianFa Dev)    -->
-<!-- Letakkan file ini di: public/index.html dan logo di: public/logo.png      -->
+<!-- FINAL TAHAP 1 / 2 — AWAL FILE public/index.html (SUNDA GLITCH)            -->
+<!-- Letakkan hasil gabungan di: public/index.html & logo di: public/logo.png  -->
 <!-- ========================================================================= -->
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Sunda Glitch — Jasa Proteksi APK &amp; AAB by RianFa Dev</title>
     <meta name="description" content="Layanan jasa proteksi file APK & AAB Android oleh RianFa Dev. Kirim file APK/AAB Anda, pilih fitur dari 21 modul keamanan tingkat lanjut, hanya $10 per proteksi.">
+    <meta name="theme-color" content="#080C16">
     <link rel="icon" type="image/png" href="./logo.png">
 
     <!-- Tailwind CSS CDN -->
@@ -60,21 +61,48 @@
         }
     </script>
 
-    <!-- Animasi Glitch, Shimmer, dan Pola Geometris Cyber-Sunda -->
+    <!-- Animasi GPU Smooth, Siluet Kilau Logo Kiri-ke-Kanan, Glitch & Modal Order -->
     <style>
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         body {
             font-family: 'Inter', system-ui, sans-serif;
             background-color: #080C16;
             color: #F1F5F9;
             overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: none;
         }
 
-        /* Latar grid cyber halus */
+        /* Scrollbar halus & serasi untuk desktop maupun area daftar fitur */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #263659;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B66F5;
+        }
+
+        /* Latar grid cyber ringan di GPU */
         .cyber-grid {
             background-image:
-                linear-gradient(to right, rgba(59, 102, 245, 0.07) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(59, 102, 245, 0.07) 1px, transparent 1px);
-            background-size: 40px 40px;
+                linear-gradient(to right, rgba(59, 102, 245, 0.065) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 102, 245, 0.065) 1px, transparent 1px);
+            background-size: 42px 42px;
+            transform: translateZ(0);
         }
 
         /* Efek Scanline tipis khas layar cyber */
@@ -83,23 +111,66 @@
                 to bottom,
                 rgba(255, 255, 255, 0) 0px,
                 rgba(255, 255, 255, 0) 2px,
-                rgba(15, 23, 42, 0.16) 3px,
-                rgba(15, 23, 42, 0.16) 4px
+                rgba(15, 23, 42, 0.14) 3px,
+                rgba(15, 23, 42, 0.14) 4px
             );
+            transform: translateZ(0);
         }
 
-        /* Efek Glitch Halus pada Bingkai Logo public/logo.png */
+        /* ===================================================================== */
+        /* ANIMASI SILUET / KILAU PUTIH MELUNCUR KIRI KE KANAN PADA LOGO         */
+        /* ===================================================================== */
         .logo-glitch-wrap {
             position: relative;
-            transition: transform 0.2s ease, box-shadow 0.25s ease;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
         }
 
         .logo-glitch-wrap:hover {
-            transform: scale(1.04);
-            box-shadow: -2px 0 12px rgba(56, 189, 248, 0.45), 2px 0 12px rgba(244, 63, 94, 0.35);
+            transform: scale(1.045);
+            box-shadow: -2px 0 14px rgba(56, 189, 248, 0.45), 2px 0 14px rgba(244, 63, 94, 0.35);
         }
 
-        /* Animasi Teks Glitch RGB Split Utama */
+        .logo-shimmer-inner {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* Lapisan siluet cahaya putih diagonal lembut meluncur kiri -> kanan */
+        .logo-shimmer-inner::after {
+            content: '';
+            position: absolute;
+            top: -25%;
+            left: 0;
+            width: 68%;
+            height: 150%;
+            background: linear-gradient(
+                110deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.16) 32%,
+                rgba(255, 255, 255, 0.68) 50%,
+                rgba(255, 255, 255, 0.16) 68%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: translate3d(-190%, 0, 0) skewX(-18deg);
+            animation: logo-white-sweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            pointer-events: none;
+            z-index: 5;
+            will-change: transform;
+        }
+
+        @keyframes logo-white-sweep {
+            0% {
+                transform: translate3d(-190%, 0, 0) skewX(-18deg);
+            }
+            44%, 100% {
+                transform: translate3d(260%, 0, 0) skewX(-18deg);
+            }
+        }
+
+        /* ===================================================================== */
+        /* ANIMASI TEKS GLITCH RGB SPLIT UTAMA                                   */
+        /* ===================================================================== */
         .glitch-title {
             position: relative;
             display: inline-block;
@@ -130,21 +201,21 @@
         }
 
         @keyframes glitch-slice-1 {
-            0%, 82%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
-            84% { clip-path: inset(12% 0 65% 0); transform: translate(-3px, -1px); }
-            87% { clip-path: inset(58% 0 18% 0); transform: translate(3px, 1px); }
-            90% { clip-path: inset(28% 0 42% 0); transform: translate(-2px, 0); }
-            93% { clip-path: inset(75% 0 5% 0); transform: translate(2px, -1px); }
-            96% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+            0%, 82%, 100% { clip-path: inset(0 0 100% 0); transform: translate3d(0, 0, 0); }
+            84% { clip-path: inset(12% 0 65% 0); transform: translate3d(-3px, -1px, 0); }
+            87% { clip-path: inset(58% 0 18% 0); transform: translate3d(3px, 1px, 0); }
+            90% { clip-path: inset(28% 0 42% 0); transform: translate3d(-2px, 0, 0); }
+            93% { clip-path: inset(75% 0 5% 0); transform: translate3d(2px, -1px, 0); }
+            96% { clip-path: inset(0 0 100% 0); transform: translate3d(0, 0, 0); }
         }
 
         @keyframes glitch-slice-2 {
-            0%, 78%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0); }
-            80% { clip-path: inset(68% 0 12% 0); transform: translate(3px, 1px); }
-            83% { clip-path: inset(15% 0 62% 0); transform: translate(-3px, -1px); }
-            86% { clip-path: inset(44% 0 36% 0); transform: translate(2px, 0); }
-            89% { clip-path: inset(5% 0 80% 0); transform: translate(-2px, 1px); }
-            92% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+            0%, 78%, 100% { clip-path: inset(100% 0 0 0); transform: translate3d(0, 0, 0); }
+            80% { clip-path: inset(68% 0 12% 0); transform: translate3d(3px, 1px, 0); }
+            83% { clip-path: inset(15% 0 62% 0); transform: translate3d(-3px, -1px, 0); }
+            86% { clip-path: inset(44% 0 36% 0); transform: translate3d(2px, 0, 0); }
+            89% { clip-path: inset(5% 0 80% 0); transform: translate3d(-2px, 1px, 0); }
+            92% { clip-path: inset(100% 0 0 0); transform: translate3d(0, 0, 0); }
         }
 
         /* Animasi Glitch Kuat saat diklik atau dipicu berkala */
@@ -153,77 +224,219 @@
         }
 
         @keyframes glitch-shake {
-            0% { transform: translate(0, 0) skewX(0deg); }
-            25% { transform: translate(-3px, 1px) skewX(-4deg); }
-            50% { transform: translate(3px, -1px) skewX(4deg); }
-            75% { transform: translate(-2px, -1px) skewX(-2deg); }
-            100% { transform: translate(0, 0) skewX(0deg); }
+            0% { transform: translate3d(0, 0, 0) skewX(0deg); }
+            25% { transform: translate3d(-3px, 1px, 0) skewX(-4deg); }
+            50% { transform: translate3d(3px, -1px, 0) skewX(4deg); }
+            75% { transform: translate3d(-2px, -1px, 0) skewX(-2deg); }
+            100% { transform: translate3d(0, 0, 0) skewX(0deg); }
         }
 
-        /* Efek Shimmer meluncur kiri ke kanan pada tombol Order */
+        /* ===================================================================== */
+        /* TOMBOL SHIMMER GPU (TRANSLATE3D — ANTI LAG SAAT SCROLL)               */
+        /* ===================================================================== */
         .shimmer-btn {
             position: relative;
             overflow: hidden;
+            isolation: isolate;
         }
 
         .shimmer-btn::after {
             content: '';
             position: absolute;
             top: 0;
-            left: -120%;
-            width: 65%;
+            left: 0;
+            width: 55%;
             height: 100%;
             background: linear-gradient(
                 115deg,
                 transparent 0%,
-                rgba(255, 255, 255, 0.28) 50%,
+                rgba(255, 255, 255, 0.30) 50%,
                 transparent 100%
             );
-            animation: shimmer-sweep 3.2s infinite ease-in-out;
+            transform: translate3d(-180%, 0, 0);
+            animation: shimmer-sweep-gpu 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
             pointer-events: none;
+            will-change: transform;
         }
 
-        @keyframes shimmer-sweep {
-            0% { left: -120%; }
-            45%, 100% { left: 140%; }
+        @keyframes shimmer-sweep-gpu {
+            0% { transform: translate3d(-180%, 0, 0); }
+            48%, 100% { transform: translate3d(280%, 0, 0); }
         }
 
         /* Efek neon lembut pada kartu unggulan */
         .neon-border-glow {
-            box-shadow: 0 0 35px -8px rgba(59, 102, 245, 0.45), 0 0 20px -10px rgba(20, 184, 166, 0.35);
+            box-shadow: 0 0 32px -10px rgba(59, 102, 245, 0.42), 0 0 18px -10px rgba(20, 184, 166, 0.32);
         }
 
-        /* Reveal halus saat scroll */
+        /* Kartu teroptimasi agar scroll atas/bawah selalu 60-120 FPS */
+        .smooth-card {
+            contain: layout style;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .smooth-card:hover {
+            transform: translate3d(0, -3px, 0);
+        }
+
+        /* Reveal halus bertahap saat scroll */
         .reveal-item {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.55s ease, transform 0.55s ease;
+            transform: translate3d(0, 20px, 0);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
         }
 
         .reveal-item.revealed {
             opacity: 1;
-            transform: translateY(0);
+            transform: translate3d(0, 0, 0);
+            will-change: auto;
+        }
+
+        /* ===================================================================== */
+        /* ANIMASI MODAL ORDER & CHECKLIST FITUR RAPI BERANIMASI                 */
+        /* ===================================================================== */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-dialog {
+            opacity: 0;
+            transform: translate3d(0, 18px, 0) scale(0.96);
+            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-backdrop.is-open .modal-dialog {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        /* Kartu centang fitur di dalam Modal Order */
+        .order-feat-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 11px;
+            border-radius: 13px;
+            background: rgba(17, 24, 41, 0.85);
+            border: 1px solid rgba(36, 49, 79, 0.9);
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+        }
+
+        .order-feat-card:hover {
+            border-color: rgba(56, 189, 248, 0.55);
+            background: rgba(22, 31, 53, 0.95);
+        }
+
+        .order-feat-card:active {
+            transform: scale(0.98);
+        }
+
+        .order-feat-card.is-checked {
+            background: linear-gradient(135deg, rgba(40, 69, 199, 0.22), rgba(20, 184, 166, 0.14));
+            border-color: rgba(56, 189, 248, 0.75);
+            box-shadow: 0 4px 14px -6px rgba(59, 102, 245, 0.45);
+        }
+
+        /* Kotak centang kustom dengan animasi pop halus */
+        .custom-check-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 1.5px solid #475569;
+            background: #080C16;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .order-feat-card.is-checked .custom-check-box {
+            background: linear-gradient(135deg, #3B66F5, #14B8A6);
+            border-color: #38BDF8;
+            transform: scale(1.06);
+        }
+
+        .custom-check-svg {
+            width: 12px;
+            height: 12px;
+            color: #FFFFFF;
+            opacity: 0;
+            transform: scale(0.4);
+            transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .order-feat-card.is-checked .custom-check-svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Animasi FAQ Accordion halus */
+        .faq-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .faq-panel.is-open {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-panel-inner {
+            overflow: hidden;
+        }
+
+        /* Indikator progres scroll halus di paling atas layar */
+        #scrollProgressBar {
+            transform-origin: left center;
+            transform: scaleX(0);
+            will-change: transform;
+        }
+
+        /* Hormati preferensi pengurangan animasi pengguna */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .logo-shimmer-inner::after,
+            .shimmer-btn::after,
+            .glitch-title::before,
+            .glitch-title::after {
+                animation: none !important;
+            }
         }
     </style>
 </head>
 <body class="bg-sg-bg text-slate-100 antialiased selection:bg-sg-electric selection:text-white">
 
-    <!-- Canvas Partikel Glitch Responsif di Latar Belakang -->
-    <canvas id="glitchBgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+    <!-- Canvas Partikel Glitch Ringan di Latar Belakang -->
+    <canvas id="glitchBgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-55"></canvas>
 
     <!-- Lapisan Grid Cyber & Scanline Halus -->
     <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
-    <div class="fixed inset-0 scanlines pointer-events-none z-0 opacity-30"></div>
+    <div class="fixed inset-0 scanlines pointer-events-none z-0 opacity-25"></div>
 
     <!-- ===================================================================== -->
-    <!-- NAVBAR TETAP (LOGO public/logo.png + SWITCH ID/EN + LOGO ORDER)       -->
+    <!-- NAVBAR TETAP (LOGO + SILUET KILAU PUTIH + SWITCH ID/EN + ORDER)       -->
     <!-- ===================================================================== -->
-    <header class="sticky top-0 z-40 backdrop-blur-xl bg-sg-bg/85 border-b border-sg-border/70">
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-sg-bg/85 border-b border-sg-border/70">
+        <!-- Garis Progres Scroll Halus -->
+        <div id="scrollProgressBar" class="h-[2px] w-full bg-gradient-to-r from-sg-blue via-sg-cyan to-sg-teal"></div>
+
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
-            <!-- Brand Sunda Glitch memakai public/logo.png -->
+            <!-- Brand Sunda Glitch memakai public/logo.png + Siluet Putih Kiri ke Kanan -->
             <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
                 <div class="logo-glitch-wrap w-10 h-10 rounded-xl bg-gradient-to-br from-sg-blue via-sg-electric to-sg-teal p-[1.5px] shadow-lg shadow-sg-electric/25">
-                    <div class="w-full h-full rounded-[10px] bg-black overflow-hidden flex items-center justify-center">
+                    <div class="logo-shimmer-inner w-full h-full rounded-[10px] bg-black flex items-center justify-center">
                         <img src="./logo.png" alt="Logo Sunda Glitch" onerror="handleLogoError(this)" class="w-full h-full object-cover">
                     </div>
                 </div>
@@ -279,24 +492,24 @@
             </div>
         </div>
 
-        <!-- Dropdown Menu Mobile -->
-        <div id="mobileMenu" class="hidden lg:hidden border-t border-sg-border bg-sg-surface/95 backdrop-blur-xl px-4 py-3 space-y-1">
-            <a href="#cara-order" onclick="closeMobileMenu()" data-i18n="nav_mob_how" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card">Cara Kerja &amp; Alur Order</a>
-            <a href="#kelebihan" onclick="closeMobileMenu()" data-i18n="nav_mob_advantages" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card">Kelebihan &amp; Manfaat</a>
-            <a href="#fitur" onclick="closeMobileMenu()" data-i18n="nav_mob_features" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card">21 Fitur Proteksi</a>
-            <a href="#harga" onclick="closeMobileMenu()" data-i18n="nav_mob_pricing" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card">Jasa Proteksi ($10)</a>
-            <a href="#faq" onclick="closeMobileMenu()" data-i18n="nav_mob_faq" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card">Pertanyaan Umum (FAQ)</a>
+        <!-- Dropdown Menu Mobile Smooth -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-sg-border bg-sg-surface/95 backdrop-blur-md px-4 py-3 space-y-1">
+            <a href="#cara-order" onclick="closeMobileMenu()" data-i18n="nav_mob_how" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card transition-colors">Cara Kerja &amp; Alur Order</a>
+            <a href="#kelebihan" onclick="closeMobileMenu()" data-i18n="nav_mob_advantages" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card transition-colors">Kelebihan &amp; Manfaat</a>
+            <a href="#fitur" onclick="closeMobileMenu()" data-i18n="nav_mob_features" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card transition-colors">21 Fitur Proteksi</a>
+            <a href="#harga" onclick="closeMobileMenu()" data-i18n="nav_mob_pricing" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card transition-colors">Jasa Proteksi ($10)</a>
+            <a href="#faq" onclick="closeMobileMenu()" data-i18n="nav_mob_faq" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sg-card transition-colors">Pertanyaan Umum (FAQ)</a>
         </div>
     </header>
 
     <main id="top" class="relative z-10">
 
         <!-- =================================================================== -->
-        <!-- HERO SECTION: SUNDA GLITCH + LOGO + ANIMASI GLITCH + LIVE TERMINAL  -->
+        <!-- HERO SECTION: LOGO SILUET PUTIH + ANIMASI GLITCH + LIVE TERMINAL    -->
         <!-- =================================================================== -->
         <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 overflow-hidden">
             <!-- Ornamen Geometris Kujang & Kawung Sunda (Watermark Cyber Halus) -->
-            <div class="pointer-events-none absolute -right-24 top-4 w-80 h-80 sm:w-[460px] sm:h-[460px] opacity-[0.07]">
+            <div class="pointer-events-none absolute -right-24 top-4 w-72 h-72 sm:w-[440px] sm:h-[440px] opacity-[0.07]">
                 <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
                     <circle cx="100" cy="100" r="88" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="6 4"/>
                     <circle cx="100" cy="100" r="64" stroke="#14B8A6" stroke-width="1"/>
@@ -309,18 +522,18 @@
             </div>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                    <!-- Kolom Kiri: Headline Glitch, Identitas RianFa Dev & CTA -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-center">
+                    <!-- Kolom Kiri: Headline Glitch, Logo Siluet Putih, RianFa Dev & CTA -->
                     <div class="lg:col-span-7 text-center lg:text-left">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sg-surface/90 border border-sg-electric/40 text-[11px] sm:text-xs font-mono text-sg-cyan mb-5 shadow-md shadow-sg-blue/20">
                             <span class="w-2 h-2 rounded-full bg-sg-teal animate-pulse"></span>
                             <span data-i18n="hero_badge">JASA PROTEKSI APK &amp; AAB // OLEH RIANFA DEV</span>
                         </div>
 
-                        <!-- Judul dengan Logo public/logo.png + Efek Glitch -->
+                        <!-- Judul dengan Logo public/logo.png + Siluet Cahaya Putih Kiri ke Kanan -->
                         <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                             <div class="logo-glitch-wrap w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-gradient-to-br from-sg-blue via-sg-cyan to-sg-teal p-[2px] shadow-xl shadow-sg-electric/30">
-                                <div class="w-full h-full rounded-[14px] bg-black overflow-hidden flex items-center justify-center">
+                                <div class="logo-shimmer-inner w-full h-full rounded-[14px] bg-black flex items-center justify-center">
                                     <img src="./logo.png" alt="Sunda Glitch Official Logo" onerror="handleLogoError(this)" class="w-full h-full object-cover">
                                 </div>
                             </div>
@@ -352,7 +565,7 @@
                                 <span data-i18n="hero_cta_order">Order Jasa Proteksi — $10</span>
                             </button>
 
-                            <a href="#fitur" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-sg-surface/90 border border-sg-border text-slate-200 font-semibold text-sm sm:text-base hover:border-sg-cyan/60 hover:text-white transition-all">
+                            <a href="#fitur" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-sg-surface/90 border border-sg-border text-slate-200 font-semibold text-sm sm:text-base hover:border-sg-cyan/60 hover:text-white active:scale-95 transition-all">
                                 <svg class="w-4 h-4 text-sg-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M12 2.5L19.5 5.5V11.8C19.5 16.8 16 20 12 21.5C8 20 4.5 16.8 4.5 11.8V5.5L12 2.5Z"/>
                                     <polyline points="9 12.2 11.2 14.4 15.5 9.8"/>
@@ -362,16 +575,16 @@
                         </div>
 
                         <!-- Statistik Ringkas + Kredit RianFa Dev -->
-                        <div class="mt-8 grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0">
-                            <div class="p-3 rounded-2xl bg-sg-surface/80 border border-sg-border/80">
+                        <div class="mt-8 grid grid-cols-3 gap-2.5 sm:gap-3 max-w-lg mx-auto lg:mx-0">
+                            <div class="smooth-card p-3 rounded-2xl bg-sg-surface/80 border border-sg-border/80">
                                 <div class="text-xl sm:text-2xl font-black text-white font-mono">21</div>
                                 <div data-i18n="stat_modules" class="text-[11px] sm:text-xs text-slate-400">Modul Pilihan</div>
                             </div>
-                            <div class="p-3 rounded-2xl bg-sg-surface/80 border border-sg-border/80">
-                                <div class="text-xl sm:text-2xl font-black text-sg-teal font-mono">AES-256</div>
+                            <div class="smooth-card p-3 rounded-2xl bg-sg-surface/80 border border-sg-border/80">
+                                <div class="text-lg sm:text-2xl font-black text-sg-teal font-mono">AES-256</div>
                                 <div data-i18n="stat_enc" class="text-[11px] sm:text-xs text-slate-400">Enkripsi DEX GCM</div>
                             </div>
-                            <div class="p-3 rounded-2xl bg-sg-surface/80 border border-sg-border/80">
+                            <div class="smooth-card p-3 rounded-2xl bg-sg-surface/80 border border-sg-border/80">
                                 <div class="text-xl sm:text-2xl font-black text-sg-cyan font-mono">$10</div>
                                 <div data-i18n="stat_price" class="text-[11px] sm:text-xs text-slate-400">Per 1x Jasa Proteksi</div>
                             </div>
@@ -379,7 +592,7 @@
 
                         <div class="mt-4 inline-flex items-center gap-2 text-xs text-slate-400 font-mono">
                             <span data-i18n="hero_creator_label">Dibuat &amp; Dikelola oleh</span>
-                            <span class="px-2 py-0.5 rounded-md bg-sg-blue/25 border border-sg-electric/40 text-sg-cyan font-bold">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sg-blue/25 border border-sg-electric/40 text-sg-cyan font-bold">
                                 RianFa Dev
                             </span>
                         </div>
@@ -409,17 +622,17 @@
                                     <span data-i18n="term_title">Logs // Simulasi Proteksi Langsung</span>
                                     <button type="button" onclick="restartTerminalDemo()" data-i18n="term_replay" class="text-sg-cyan hover:underline">Ulangi</button>
                                 </div>
-                                <div id="liveTerminal" class="h-56 overflow-y-auto rounded-2xl bg-[#070B13] border border-sg-border/70 p-3.5 font-mono text-[11px] sm:text-xs leading-relaxed text-emerald-300 space-y-1.5">
+                                <div id="liveTerminal" class="h-52 sm:h-56 overflow-y-auto rounded-2xl bg-[#070B13] border border-sg-border/70 p-3.5 font-mono text-[11px] sm:text-xs leading-relaxed text-emerald-300 space-y-1.5">
                                     <!-- Diisi otomatis oleh JavaScript -->
                                 </div>
 
                                 <!-- Status Bar Proteksi -->
                                 <div class="mt-4 grid grid-cols-2 gap-2.5">
                                     <div class="px-3 py-2.5 rounded-xl bg-sg-card/90 border border-sg-border/70 flex items-center gap-2.5">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-sg-teal animate-ping"></span>
-                                        <div class="leading-tight">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-sg-teal animate-ping shrink-0"></span>
+                                        <div class="leading-tight min-w-0">
                                             <div class="text-[10px] text-slate-400 font-mono">MODE</div>
-                                            <div data-i18n="term_mode_val" class="text-xs font-bold text-white">Play-Store-Safe</div>
+                                            <div data-i18n="term_mode_val" class="text-xs font-bold text-white truncate">Play-Store-Safe</div>
                                         </div>
                                     </div>
                                     <div class="px-3 py-2.5 rounded-xl bg-sg-card/90 border border-sg-border/70 flex items-center gap-2.5">
@@ -427,9 +640,9 @@
                                             <path d="M12 2.5L19.5 5.5V11.8C19.5 16.8 16 20 12 21.5C8 20 4.5 16.8 4.5 11.8V5.5L12 2.5Z"/>
                                             <polyline points="9 12.2 11.2 14.4 15.5 9.8"/>
                                         </svg>
-                                        <div class="leading-tight">
+                                        <div class="leading-tight min-w-0">
                                             <div class="text-[10px] text-slate-400 font-mono">STATUS</div>
-                                            <div data-i18n="term_status_val" class="text-xs font-bold text-sg-teal">Anti-Tamper Aktif</div>
+                                            <div data-i18n="term_status_val" class="text-xs font-bold text-sg-teal truncate">Anti-Tamper Aktif</div>
                                         </div>
                                     </div>
                                 </div>
@@ -445,7 +658,7 @@
         <!-- =================================================================== -->
         <section id="cara-order" class="py-14 sm:py-20 border-t border-sg-border/50 bg-sg-surface/45">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal-item">
                     <span data-i18n="how_badge" class="inline-block px-3 py-1 rounded-full bg-sg-teal/15 border border-sg-teal/40 font-mono text-xs text-sg-teal mb-3">
                         ALUR LAYANAN JASA
                     </span>
@@ -459,7 +672,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <!-- Langkah 1 -->
-                    <div class="reveal-item relative p-6 rounded-2xl bg-sg-card/90 border border-sg-border hover:border-sg-cyan/60 transition-all">
+                    <div class="reveal-item smooth-card relative p-6 rounded-2xl bg-sg-card/90 border border-sg-border hover:border-sg-cyan/60">
                         <div class="flex items-center justify-between mb-4">
                             <div class="w-11 h-11 rounded-xl bg-sg-electric/20 border border-sg-electric/40 flex items-center justify-center text-sg-cyan">
                                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -477,7 +690,7 @@
                     </div>
 
                     <!-- Langkah 2 -->
-                    <div class="reveal-item relative p-6 rounded-2xl bg-sg-card/90 border border-sg-border hover:border-sg-teal/60 transition-all">
+                    <div class="reveal-item smooth-card relative p-6 rounded-2xl bg-sg-card/90 border border-sg-border hover:border-sg-teal/60">
                         <div class="flex items-center justify-between mb-4">
                             <div class="w-11 h-11 rounded-xl bg-sg-teal/20 border border-sg-teal/40 flex items-center justify-center text-sg-teal">
                                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -494,7 +707,7 @@
                     </div>
 
                     <!-- Langkah 3 -->
-                    <div class="reveal-item relative p-6 rounded-2xl bg-sg-card/90 border border-sg-border hover:border-sg-cyan/60 transition-all">
+                    <div class="reveal-item smooth-card relative p-6 rounded-2xl bg-sg-card/90 border border-sg-border hover:border-sg-cyan/60">
                         <div class="flex items-center justify-between mb-4">
                             <div class="w-11 h-11 rounded-xl bg-sg-electric/20 border border-sg-electric/40 flex items-center justify-center text-sg-cyan">
                                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -518,7 +731,7 @@
         <!-- =================================================================== -->
         <section id="kelebihan" class="py-14 sm:py-20 border-t border-sg-border/50">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal-item">
                     <span data-i18n="adv_badge" class="inline-block px-3 py-1 rounded-full bg-sg-blue/20 border border-sg-electric/40 font-mono text-xs text-sg-cyan mb-3">
                         KELEBIHAN &amp; MANFAAT
                     </span>
@@ -531,9 +744,9 @@
                 </div>
 
                 <!-- Grid 6 Kelebihan Utama -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                     <!-- Kartu 1 -->
-                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-electric/70 transition-all group">
+                    <div class="reveal-item smooth-card p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-electric/70 group">
                         <div class="w-11 h-11 rounded-xl bg-sg-electric/15 border border-sg-electric/30 flex items-center justify-center text-sg-cyan mb-4 group-hover:scale-105 transition-transform">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="3" y="11" width="18" height="11" rx="2"/>
@@ -547,7 +760,7 @@
                     </div>
 
                     <!-- Kartu 2 -->
-                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-teal/70 transition-all group">
+                    <div class="reveal-item smooth-card p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-teal/70 group">
                         <div class="w-11 h-11 rounded-xl bg-sg-teal/15 border border-sg-teal/30 flex items-center justify-center text-sg-teal mb-4 group-hover:scale-105 transition-transform">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M5 8h14l-1 12.5H6L5 8z"/>
@@ -562,7 +775,7 @@
                     </div>
 
                     <!-- Kartu 3 -->
-                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-electric/70 transition-all group">
+                    <div class="reveal-item smooth-card p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-electric/70 group">
                         <div class="w-11 h-11 rounded-xl bg-sg-electric/15 border border-sg-electric/30 flex items-center justify-center text-sg-cyan mb-4 group-hover:scale-105 transition-transform">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="8 7 3 12 8 17"/>
@@ -577,7 +790,7 @@
                     </div>
 
                     <!-- Kartu 4 -->
-                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-teal/70 transition-all group">
+                    <div class="reveal-item smooth-card p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-teal/70 group">
                         <div class="w-11 h-11 rounded-xl bg-sg-teal/15 border border-sg-teal/30 flex items-center justify-center text-sg-teal mb-4 group-hover:scale-105 transition-transform">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 2.5L19.5 5.5V11.8C19.5 16.8 16 20 12 21.5C8 20 4.5 16.8 4.5 11.8V5.5L12 2.5Z"/>
@@ -591,7 +804,7 @@
                     </div>
 
                     <!-- Kartu 5 -->
-                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-electric/70 transition-all group">
+                    <div class="reveal-item smooth-card p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-electric/70 group">
                         <div class="w-11 h-11 rounded-xl bg-sg-electric/15 border border-sg-electric/30 flex items-center justify-center text-sg-cyan mb-4 group-hover:scale-105 transition-transform">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
@@ -604,7 +817,7 @@
                     </div>
 
                     <!-- Kartu 6 -->
-                    <div class="reveal-item p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-teal/70 transition-all group">
+                    <div class="reveal-item smooth-card p-6 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-teal/70 group">
                         <div class="w-11 h-11 rounded-xl bg-sg-teal/15 border border-sg-teal/30 flex items-center justify-center text-sg-teal mb-4 group-hover:scale-105 transition-transform">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="2.8" y="5.5" width="18.4" height="13" rx="2.2"/>
@@ -622,13 +835,13 @@
         </section>
 
 <!-- ========================================================================= -->
-<!-- AKHIR TAHAP 1 / 2 — JANGAN TUTUP TAG </main> ATAU </body> DULU            -->
-<!-- Lanjutkan tempel Tahap 2 tepat di bawah baris ini.                        -->
+<!-- AKHIR FINAL TAHAP 1 / 2 — JANGAN TUTUP TAG </main> ATAU </body> DULU      -->
+<!-- Lanjutkan tempel Final Tahap 2 tepat di bawah baris ini.                  -->
 <!-- ========================================================================= -->
 
 <!-- ========================================================================= -->
-<!-- TAHAP 2 / 2 — BAGIAN AKHIR public/index.html (SUNDA GLITCH by RianFa Dev) -->
-<!-- Tempel tepat di bawah baris akhir Tahap 1 hingga tag penutup </html>      -->
+<!-- FINAL TAHAP 2 / 2 — BAGIAN AKHIR public/index.html (SUNDA GLITCH)         -->
+<!-- Tempel tepat di bawah akhir Final Tahap 1 hingga tag penutup </html>      -->
 <!-- ========================================================================= -->
 
         <!-- =================================================================== -->
@@ -649,25 +862,25 @@
                 </div>
 
                 <!-- Tab Filter Kategori Fitur -->
-                <div id="featureFilterBar" class="flex flex-wrap items-center justify-center gap-2 mb-8">
-                    <button type="button" data-filter="all" data-i18n="tab_all" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sg-electric text-white border border-sg-electric transition-all">
+                <div id="featureFilterBar" class="flex flex-wrap items-center justify-center gap-2 mb-8 reveal-item">
+                    <button type="button" data-filter="all" data-i18n="tab_all" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sg-electric text-white border border-sg-electric transition-all active:scale-95">
                         Semua (21)
                     </button>
-                    <button type="button" data-filter="core" data-i18n="tab_core" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all">
+                    <button type="button" data-filter="core" data-i18n="tab_core" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all active:scale-95">
                         Enkripsi &amp; Obfuskasi
                     </button>
-                    <button type="button" data-filter="integrity" data-i18n="tab_integrity" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all">
+                    <button type="button" data-filter="integrity" data-i18n="tab_integrity" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all active:scale-95">
                         Integritas &amp; Anti-Edit
                     </button>
-                    <button type="button" data-filter="runtime" data-i18n="tab_runtime" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all">
+                    <button type="button" data-filter="runtime" data-i18n="tab_runtime" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all active:scale-95">
                         Anti-Analisis &amp; Runtime
                     </button>
-                    <button type="button" data-filter="privacy" data-i18n="tab_privacy" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all">
+                    <button type="button" data-filter="privacy" data-i18n="tab_privacy" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sg-surface text-slate-300 border border-sg-border hover:border-sg-cyan transition-all active:scale-95">
                         Privasi, Store &amp; Aksi
                     </button>
                 </div>
 
-                <!-- Grid Kartu Fitur (Dirender dinamis sesuai bahasa aktif) -->
+                <!-- Grid Kartu Fitur (Dirender dinamis sesuai bahasa aktif & kategori) -->
                 <div id="featuresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <!-- Otomatis diisi oleh JavaScript -->
                 </div>
@@ -693,7 +906,7 @@
 
                 <!-- Kartu Pricing Premium $10 -->
                 <div class="reveal-item relative max-w-3xl mx-auto rounded-3xl p-[1.5px] bg-gradient-to-br from-sg-electric via-sg-cyan to-sg-teal neon-border-glow">
-                    <div class="rounded-[22px] bg-sg-bg/95 p-6 sm:p-9">
+                    <div class="rounded-[22px] bg-sg-bg/95 p-5 sm:p-9">
                         <!-- Catatan Penting Layanan Jasa -->
                         <div class="mb-6 px-4 py-3 rounded-2xl bg-sg-blue/15 border border-sg-electric/35 flex items-start gap-3">
                             <svg class="w-5 h-5 text-sg-cyan shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -789,7 +1002,7 @@
         </section>
 
         <!-- =================================================================== -->
-        <!-- SECTION FAQ (PERTANYAAN UMUM DWIBAHASA)                             -->
+        <!-- SECTION FAQ (ACCORDION HALUS BERBASIS CSS GRID)                     -->
         <!-- =================================================================== -->
         <section id="faq" class="py-14 sm:py-20 border-t border-sg-border/50">
             <div class="max-w-4xl mx-auto px-4 sm:px-6">
@@ -803,47 +1016,63 @@
                 </div>
 
                 <div class="space-y-3" id="faqList">
-                    <!-- FAQ Item 1: Penegasan Layanan Jasa vs Jual Aplikasi -->
-                    <div class="rounded-2xl bg-sg-card/85 border border-sg-border overflow-hidden">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
+                    <!-- FAQ Item 1 -->
+                    <div class="reveal-item rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-cyan/40 transition-colors overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
                             <span data-i18n="faq1_q" class="font-bold text-sm sm:text-base text-white">Apakah harga $10 untuk membeli aplikasi Sunda Glitch atau jasa proteksi?</span>
-                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
-                        <div data-i18n-html="faq1_a" class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                            Harga <strong class="text-slate-200">$10 adalah untuk layanan jasa proteksi per 1 file APK atau AAB</strong> (kami tidak menjual aplikasi Sunda Glitch). Anda cukup mengirimkan file APK/AAB Anda, lalu memilih sendiri fitur proteksi mana saja yang ingin diaktifkan.
+                        <div class="faq-panel">
+                            <div class="faq-panel-inner">
+                                <div data-i18n-html="faq1_a" class="px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                    Harga <strong class="text-slate-200">$10 adalah untuk layanan jasa proteksi per 1 file APK atau AAB</strong> (kami tidak menjual aplikasi Sunda Glitch). Anda cukup mengirimkan file APK/AAB Anda, lalu memilih sendiri fitur proteksi mana saja yang ingin diaktifkan.
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- FAQ Item 2 -->
-                    <div class="rounded-2xl bg-sg-card/85 border border-sg-border overflow-hidden">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
+                    <div class="reveal-item rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-cyan/40 transition-colors overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
                             <span data-i18n="faq2_q" class="font-bold text-sm sm:text-base text-white">Apakah hasil proteksi aman diunggah ke Google Play Store?</span>
-                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
-                        <div data-i18n-html="faq2_a" class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                            Ya, sangat aman. Sunda Glitch mendukung mode otomatis <strong class="text-slate-200">Play-Store-Safe</strong> untuk file <code class="text-sg-cyan">.aab</code>, termasuk kompatibilitas Play App Signing, pairip-aware, dan Protect Play Store tanpa ribet input SHA-256.
+                        <div class="faq-panel">
+                            <div class="faq-panel-inner">
+                                <div data-i18n-html="faq2_a" class="px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                    Ya, sangat aman. Sunda Glitch mendukung mode otomatis <strong class="text-slate-200">Play-Store-Safe</strong> untuk file <code class="text-sg-cyan">.aab</code>, termasuk kompatibilitas Play App Signing, pairip-aware, dan Protect Play Store tanpa ribet input SHA-256.
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- FAQ Item 3 -->
-                    <div class="rounded-2xl bg-sg-card/85 border border-sg-border overflow-hidden">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
+                    <div class="reveal-item rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-cyan/40 transition-colors overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
                             <span data-i18n="faq3_q" class="font-bold text-sm sm:text-base text-white">Apakah saya perlu mengirimkan source code aplikasi?</span>
-                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
-                        <div data-i18n-html="faq3_a" class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                            Tidak perlu sama sekali. Cukup kirim file build jadi (<code class="text-sg-cyan">.apk</code> atau <code class="text-sg-cyan">.aab</code>). Source code proyek Anda tetap aman 100% di perangkat Anda sendiri.
+                        <div class="faq-panel">
+                            <div class="faq-panel-inner">
+                                <div data-i18n-html="faq3_a" class="px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                    Tidak perlu sama sekali. Cukup kirim file build jadi (<code class="text-sg-cyan">.apk</code> atau <code class="text-sg-cyan">.aab</code>). Source code proyek Anda tetap aman 100% di perangkat Anda sendiri.
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- FAQ Item 4 -->
-                    <div class="rounded-2xl bg-sg-card/85 border border-sg-border overflow-hidden">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
+                    <div class="reveal-item rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-cyan/40 transition-colors overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
                             <span data-i18n="faq4_q" class="font-bold text-sm sm:text-base text-white">Apakah aplikasi akan menjadi lambat setelah diproteksi?</span>
-                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            <svg class="faq-chevron w-5 h-5 text-sg-cyan shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
-                        <div data-i18n-html="faq4_a" class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                            Tidak. Sunda Glitch memakai pemuatan DEX di memori yang ringan dengan pilihan <strong class="text-slate-200">DEX Packing (Compress)</strong> yang seimbang, sehingga aplikasi tetap cepat dibuka dan mulus di semua spesifikasi Android.
+                        <div class="faq-panel">
+                            <div class="faq-panel-inner">
+                                <div data-i18n-html="faq4_a" class="px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                    Tidak. Sunda Glitch memakai pemuatan DEX di memori yang ringan dengan pilihan <strong class="text-slate-200">DEX Packing (Compress)</strong> yang seimbang, sehingga aplikasi tetap cepat dibuka dan mulus di semua spesifikasi Android.
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -852,13 +1081,13 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- FOOTER DENGAN LOGO public/logo.png & KREDIT RIANFA DEV                -->
+    <!-- FOOTER DENGAN LOGO SILUET PUTIH & KREDIT RIANFA DEV                   -->
     <!-- ===================================================================== -->
     <footer class="relative z-10 border-t border-sg-border bg-sg-bg/95 py-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
             <div class="flex flex-col sm:flex-row items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sg-blue via-sg-electric to-sg-teal p-[1.5px]">
-                    <div class="w-full h-full rounded-[10px] bg-black overflow-hidden flex items-center justify-center">
+                <div class="logo-glitch-wrap w-10 h-10 rounded-xl bg-gradient-to-br from-sg-blue via-sg-electric to-sg-teal p-[1.5px]">
+                    <div class="logo-shimmer-inner w-full h-full rounded-[10px] bg-black flex items-center justify-center">
                         <img src="./logo.png" alt="Logo Sunda Glitch" onerror="handleLogoError(this)" class="w-full h-full object-cover">
                     </div>
                 </div>
@@ -883,27 +1112,34 @@
         </div>
     </footer>
 
+    <!-- Tombol Kembali ke Atas (Halus & Responsif Mobile/Desktop) -->
+    <button id="backToTopBtn" type="button" onclick="scrollToTopSmooth()" aria-label="Back to top" class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-30 w-11 h-11 rounded-2xl bg-sg-card/95 border border-sg-cyan/50 text-sg-cyan shadow-xl flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:bg-sg-electric hover:text-white active:scale-90">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"/>
+        </svg>
+    </button>
+
     <!-- ===================================================================== -->
-    <!-- MODAL ORDER INTERAKTIF (KIRIM APK/AAB + CHECKLIST PILIH FITUR — $10)  -->
+    <!-- MODAL ORDER INTERAKTIF RAPI & BERANIMASI (CHECKLIST KARTU MODERN)     -->
     <!-- ===================================================================== -->
-    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="w-full max-w-xl rounded-3xl bg-sg-surface border border-sg-border shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+    <div id="orderModal" class="modal-backdrop fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/75 backdrop-blur-sm">
+        <div class="modal-dialog w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl bg-sg-surface border-t sm:border border-sg-border shadow-2xl overflow-hidden max-h-[92vh] sm:max-h-[90vh] flex flex-col">
             <!-- Header Modal -->
-            <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-sg-blue to-[#1A2F96] flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white">
+            <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-sg-blue via-[#243FB8] to-[#1A2F96] flex items-center justify-between shrink-0 border-b border-white/10">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 shrink-0 rounded-xl bg-white/15 flex items-center justify-center text-white">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M6 2L3 6V20C3 21.1 3.9 22 5 22H19C20.1 22 21 21.1 21 20V6L18 2H6Z"/>
                             <line x1="3" y1="6" x2="21" y2="6"/>
                             <path d="M16 10C16 12.2 14.2 14 12 14C9.8 14 8 12.2 8 10"/>
                         </svg>
                     </div>
-                    <div>
-                        <h3 data-i18n="modal_title" class="font-extrabold text-sm sm:text-base text-white">Order Jasa Proteksi Sunda Glitch</h3>
-                        <p data-i18n="modal_sub" class="text-[11px] font-mono text-sg-cyan">Kirim APK/AAB Anda &amp; Pilih Fitur — $10 / Proteksi</p>
+                    <div class="min-w-0">
+                        <h3 data-i18n="modal_title" class="font-extrabold text-sm sm:text-base text-white truncate">Order Jasa Proteksi Sunda Glitch</h3>
+                        <p data-i18n="modal_sub" class="text-[11px] font-mono text-sg-cyan truncate">Kirim APK/AAB Anda &amp; Pilih Fitur — $10 / Proteksi</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeOrderModal()" aria-label="Close" class="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors">
+                <button type="button" onclick="closeOrderModal()" aria-label="Close" class="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 active:scale-90 transition-all shrink-0">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
                         <line x1="18" y1="6" x2="6" y2="18"/>
                         <line x1="6" y1="6" x2="18" y2="18"/>
@@ -911,81 +1147,110 @@
                 </button>
             </div>
 
-            <!-- Form Isi Modal -->
-            <form id="orderForm" class="p-5 sm:p-6 space-y-4 overflow-y-auto">
-                <div class="px-3.5 py-2.5 rounded-xl bg-sg-bg/90 border border-sg-electric/35 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+            <!-- Form Isi Modal (Scroll mulus di dalam modal) -->
+            <form id="orderForm" class="p-5 sm:p-6 space-y-4 overflow-y-auto overscroll-contain flex-1">
+                <!-- Banner Info Layanan Jasa -->
+                <div class="px-3.5 py-2.5 rounded-xl bg-sg-bg/90 border border-sg-electric/35 text-[11px] sm:text-xs text-slate-300 leading-relaxed flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-sg-cyan shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     <span data-i18n-html="modal_info">
                         <strong class="text-sg-cyan">Info:</strong> Layanan ini adalah <strong class="text-white">jasa proteksi per file</strong>. Setelah menekan tombol order, kirimkan file <strong class="text-white">.APK / .AAB</strong> Anda ke <strong class="text-white">RianFa Dev</strong> melalui chat.
                     </span>
                 </div>
 
-                <div>
-                    <label for="orderAppName" data-i18n="modal_app_label" class="block text-xs font-bold text-slate-300 mb-1.5">Nama Aplikasi / Proyek</label>
-                    <input id="orderAppName" type="text" required data-i18n-placeholder="modal_app_ph" placeholder="Contoh: MyExam Pro / Aplikasi Toko" class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sg-cyan">
-                </div>
+                <!-- Input Nama Aplikasi + Format + Detection Action -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="sm:col-span-12">
+                        <label for="orderAppName" data-i18n="modal_app_label" class="block text-xs font-bold text-slate-300 mb-1.5">Nama Aplikasi / Proyek</label>
+                        <input id="orderAppName" type="text" required data-i18n-placeholder="modal_app_ph" placeholder="Contoh: MyExam Pro / Aplikasi Toko" class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sg-cyan transition-colors">
+                    </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
+                    <div class="sm:col-span-6">
                         <label for="orderFormat" data-i18n="modal_format_label" class="block text-xs font-bold text-slate-300 mb-1.5">Format File yang Akan Dikirim</label>
-                        <select id="orderFormat" class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white focus:outline-none focus:border-sg-cyan">
+                        <select id="orderFormat" class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white focus:outline-none focus:border-sg-cyan transition-colors">
                             <option value="APK" data-i18n="opt_apk">APK (Rilis Langsung)</option>
                             <option value="AAB" data-i18n="opt_aab">AAB (Google Play Store)</option>
                             <option value="Consult" data-i18n="opt_consult">Belum Yakin / Konsultasi</option>
                         </select>
                     </div>
-                    <div>
+
+                    <div class="sm:col-span-6">
                         <label for="orderAction" data-i18n="modal_action_label" class="block text-xs font-bold text-slate-300 mb-1.5">Detection Action</label>
-                        <select id="orderAction" class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white focus:outline-none focus:border-sg-cyan">
+                        <select id="orderAction" class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white focus:outline-none focus:border-sg-cyan transition-colors">
                             <option value="Force Close (Silent)" data-i18n="opt_fc">Force Close (Silent)</option>
                             <option value="Show Warning (Alert Dialog)" data-i18n="opt_alert">Show Warning (Alert Dialog)</option>
                         </select>
                     </div>
                 </div>
 
-                <!-- Pemilih Fitur Interaktif (Klien Bebas Centang Fitur yang Diinginkan) -->
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <label data-i18n="modal_pick_label" class="text-xs font-bold text-slate-300">Pilih Fitur Proteksi yang Diinginkan</label>
-                        <div class="flex items-center gap-2 text-[11px] font-mono">
-                            <button type="button" onclick="selectRecommendedOrderFeatures()" data-i18n="modal_btn_rec" class="text-sg-teal hover:underline">Rekomendasi</button>
-                            <span class="text-slate-600">|</span>
-                            <button type="button" onclick="toggleAllOrderFeatures(true)" data-i18n="modal_btn_all" class="text-sg-cyan hover:underline">Semua</button>
-                            <span class="text-slate-600">|</span>
-                            <button type="button" onclick="toggleAllOrderFeatures(false)" data-i18n="modal_btn_clear" class="text-slate-400 hover:underline">Reset</button>
+                <!-- =============================================================== -->
+                <!-- PEMILIH FITUR ORDER RAPI, BERKATEGORI, COUNTER & ANIMASI POP    -->
+                <!-- =============================================================== -->
+                <div class="rounded-2xl bg-sg-bg/85 border border-sg-border p-3.5 sm:p-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
+                        <div class="flex items-center gap-2">
+                            <label data-i18n="modal_pick_label" class="text-xs sm:text-sm font-bold text-white">Pilih Fitur Proteksi</label>
+                            <span id="orderSelectedCounter" class="px-2 py-0.5 rounded-full bg-sg-electric/25 border border-sg-cyan/40 font-mono text-[10px] font-bold text-sg-cyan">
+                                10 dipilih
+                            </span>
+                        </div>
+
+                        <!-- Tombol Preset Cepat Rapi -->
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="selectRecommendedOrderFeatures()" data-i18n="modal_btn_rec" class="px-2.5 py-1 rounded-lg bg-sg-teal/15 border border-sg-teal/40 text-sg-teal font-mono text-[10px] font-bold hover:bg-sg-teal/25 active:scale-95 transition-all">
+                                Rekomendasi
+                            </button>
+                            <button type="button" onclick="toggleAllOrderFeatures(true)" data-i18n="modal_btn_all" class="px-2.5 py-1 rounded-lg bg-sg-electric/15 border border-sg-electric/40 text-sg-cyan font-mono text-[10px] font-bold hover:bg-sg-electric/25 active:scale-95 transition-all">
+                                Pilih Semua
+                            </button>
+                            <button type="button" onclick="toggleAllOrderFeatures(false)" data-i18n="modal_btn_clear" class="px-2.5 py-1 rounded-lg bg-sg-surface border border-sg-border text-slate-400 font-mono text-[10px] font-bold hover:text-white active:scale-95 transition-all">
+                                Reset
+                            </button>
                         </div>
                     </div>
-                    <div id="orderFeatureChecklist" class="max-h-40 overflow-y-auto p-3 rounded-xl bg-sg-bg border border-sg-border grid grid-cols-1 sm:grid-cols-2 gap-2">
+
+                    <!-- Filter Kategori Mini di dalam Modal Order -->
+                    <div id="orderCatTabs" class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2.5">
+                        <button type="button" data-ocat="all" data-i18n="otab_all" class="order-cat-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sg-electric text-white transition-all">Semua</button>
+                        <button type="button" data-ocat="core" data-i18n="otab_core" class="order-cat-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sg-surface text-slate-400 hover:text-white transition-all">Enkripsi</button>
+                        <button type="button" data-ocat="integrity" data-i18n="otab_integrity" class="order-cat-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sg-surface text-slate-400 hover:text-white transition-all">Integritas</button>
+                        <button type="button" data-ocat="runtime" data-i18n="otab_runtime" class="order-cat-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sg-surface text-slate-400 hover:text-white transition-all">Runtime</button>
+                        <button type="button" data-ocat="privacy" data-i18n="otab_privacy" class="order-cat-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sg-surface text-slate-400 hover:text-white transition-all">Privasi &amp; Store</button>
+                    </div>
+
+                    <!-- Daftar Kartu Checklist Fitur Modern (2 Kolom Desktop, 1 Kolom Mobile) -->
+                    <div id="orderFeatureChecklist" class="max-h-52 sm:max-h-56 overflow-y-auto overscroll-contain pr-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <!-- Diisi otomatis oleh JS -->
                     </div>
                 </div>
 
+                <!-- Catatan Tambahan -->
                 <div>
                     <label for="orderNotes" data-i18n="modal_notes_label" class="block text-xs font-bold text-slate-300 mb-1.5">Catatan Tambahan (Opsional)</label>
-                    <textarea id="orderNotes" rows="2" data-i18n-placeholder="modal_notes_ph" placeholder="Misal: Anti-Root pilih mode Hard, Anti-Screenshot khusus di ExamActivity..." class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sg-cyan"></textarea>
+                    <textarea id="orderNotes" rows="2" data-i18n-placeholder="modal_notes_ph" placeholder="Misal: Anti-Root pilih mode Hard, Anti-Screenshot khusus di ExamActivity..." class="w-full px-3.5 py-2.5 rounded-xl bg-sg-bg border border-sg-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sg-cyan transition-colors"></textarea>
                 </div>
 
                 <!-- Ringkasan Harga -->
-                <div class="p-3.5 rounded-2xl bg-sg-bg border border-sg-border flex items-center justify-between">
+                <div class="p-3.5 rounded-2xl bg-sg-bg border border-sg-border flex items-center justify-between gap-3">
                     <div>
-                        <div data-i18n="modal_total_label" class="text-xs text-slate-400">Tarif Jasa (1x Proteksi APK/AAB)</div>
+                        <div data-i18n="modal_total_label" class="text-xs font-semibold text-slate-300">Tarif Jasa (1x Proteksi APK/AAB)</div>
                         <div data-i18n="modal_total_sub" class="text-[11px] font-mono text-sg-teal">Bebas pilih fitur + 1x gratis penyesuaian</div>
                     </div>
-                    <div class="text-2xl font-black font-mono text-white">$10</div>
+                    <div class="text-2xl font-black font-mono text-white shrink-0">$10</div>
                 </div>
 
                 <!-- Tombol Kirim Order -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                    <button type="button" onclick="submitOrder('whatsapp')" class="shimmer-btn w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-sg-teal text-white font-bold text-sm hover:brightness-110 transition-all">
+                    <button type="button" onclick="submitOrder('whatsapp')" class="shimmer-btn w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-sg-teal text-white font-bold text-sm hover:brightness-110 active:scale-[0.98] transition-all">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                         <span data-i18n="modal_wa">Order via WhatsApp</span>
                     </button>
-                    <button type="button" onclick="submitOrder('telegram')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-sg-blue to-sg-electric text-white font-bold text-sm hover:brightness-110 transition-all">
+                    <button type="button" onclick="submitOrder('telegram')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-gradient-to-r from-sg-blue to-sg-electric text-white font-bold text-sm hover:brightness-110 active:scale-[0.98] transition-all">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                         <span data-i18n="modal_tg">Order via Telegram</span>
                     </button>
                 </div>
 
-                <button type="button" onclick="copyOrderText()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sg-card border border-sg-border text-xs font-bold text-slate-300 hover:border-sg-cyan hover:text-white transition-all">
+                <button type="button" onclick="copyOrderText()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sg-card border border-sg-border text-xs font-bold text-slate-300 hover:border-sg-cyan hover:text-white active:scale-[0.98] transition-all">
                     <svg class="w-4 h-4 text-sg-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                     <span data-i18n="modal_copy">Salin Format Order ke Clipboard</span>
                 </button>
@@ -996,13 +1261,13 @@
     <!-- ===================================================================== -->
     <!-- TOAST NOTIFIKASI KUSTOM (PENGGANTI alert())                           -->
     <!-- ===================================================================== -->
-    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-sg-card border border-sg-cyan/50 text-white text-xs sm:text-sm font-semibold shadow-2xl">
-        <span class="w-2 h-2 rounded-full bg-sg-teal"></span>
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-sg-card/95 backdrop-blur-md border border-sg-cyan/50 text-white text-xs sm:text-sm font-semibold shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+        <span class="w-2 h-2 rounded-full bg-sg-teal shrink-0"></span>
         <span id="toastMessage">Notifikasi</span>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT: DWIBAHASA (ID & EN), 21 FITUR, TERMINAL, ORDER & CANVAS   -->
+    <!-- JAVASCRIPT FINAL: DWIBAHASA, CHECKLIST ORDER RAPI, SMOOTH SCROLL GPU  -->
     <!-- ===================================================================== -->
     <script>
         // =====================================================================
@@ -1010,13 +1275,15 @@
         // =====================================================================
         const ORDER_CONFIG = {
             creator: 'RianFa Dev',
-            whatsappNumber: '6281234567890',   // Ganti dengan nomor WhatsApp Anda (awalan 62)
+            whatsappNumber: '6281234567890',   // Ganti dengan nomor WhatsApp Anda (format 62...)
             telegramUsername: 'RianFaDev',     // Ganti dengan username Telegram Anda tanpa @
             priceUsd: '$10'
         };
 
         let currentLang = 'id';
         let activeFeatureFilter = 'all';
+        let activeOrderCatFilter = 'all';
+        let isModalOpen = false;
 
         // =====================================================================
         // KAMUS DWIBAHASA LENGKAP (INDONESIA & ENGLISH YANG BAIK DAN BENAR)
@@ -1121,10 +1388,16 @@
                 modal_action_label: 'Detection Action',
                 opt_fc: 'Force Close (Silent)',
                 opt_alert: 'Show Warning (Alert Dialog)',
-                modal_pick_label: 'Pilih Fitur Proteksi yang Diinginkan',
+                modal_pick_label: 'Pilih Fitur Proteksi',
                 modal_btn_rec: 'Rekomendasi',
-                modal_btn_all: 'Semua',
+                modal_btn_all: 'Pilih Semua',
                 modal_btn_clear: 'Reset',
+                otab_all: 'Semua',
+                otab_core: 'Enkripsi',
+                otab_integrity: 'Integritas',
+                otab_runtime: 'Runtime',
+                otab_privacy: 'Privasi & Store',
+                counter_suffix: 'dipilih',
                 modal_notes_label: 'Catatan Tambahan (Opsional)',
                 modal_notes_ph: 'Misal: Anti-Root pilih mode Hard, Anti-Screenshot khusus di ExamActivity...',
                 modal_total_label: 'Tarif Jasa (1x Proteksi APK/AAB)',
@@ -1238,10 +1511,16 @@
                 modal_action_label: 'Detection Action',
                 opt_fc: 'Force Close (Silent)',
                 opt_alert: 'Show Warning (Alert Dialog)',
-                modal_pick_label: 'Select Desired Protection Features',
+                modal_pick_label: 'Select Protection Features',
                 modal_btn_rec: 'Recommended',
-                modal_btn_all: 'All',
-                modal_btn_clear: 'Clear',
+                modal_btn_all: 'Select All',
+                modal_btn_clear: 'Reset',
+                otab_all: 'All',
+                otab_core: 'Encryption',
+                otab_integrity: 'Integrity',
+                otab_runtime: 'Runtime',
+                otab_privacy: 'Privacy & Store',
+                counter_suffix: 'selected',
                 modal_notes_label: 'Additional Notes (Optional)',
                 modal_notes_ph: 'e.g., Set Anti-Root to Hard mode, apply Anti-Screenshot only on ExamActivity...',
                 modal_total_label: 'Service Fee (1x APK/AAB Protection)',
@@ -1390,6 +1669,11 @@
             }
         ];
 
+        // State pilihan fitur order (menyimpan ID fitur 3..21 yang dicentang klien)
+        const selectedOrderFeatureIds = new Set(
+            FEATURES_DATA.filter(f => f.id >= 3 && f.rec).map(f => f.id)
+        );
+
         // =====================================================================
         // SIMULASI LOG TERMINAL DWIBAHASA
         // =====================================================================
@@ -1428,7 +1712,6 @@
             document.documentElement.lang = currentLang;
             document.title = dict.page_title;
 
-            // Perbarui teks biasa
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (key && dict[key] !== undefined) {
@@ -1436,7 +1719,6 @@
                 }
             });
 
-            // Perbarui teks dengan tag HTML penekanan
             document.querySelectorAll('[data-i18n-html]').forEach(el => {
                 const key = el.getAttribute('data-i18n-html');
                 if (key && dict[key] !== undefined) {
@@ -1444,7 +1726,6 @@
                 }
             });
 
-            // Perbarui placeholder input/textarea
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
                 if (key && dict[key] !== undefined) {
@@ -1452,7 +1733,6 @@
                 }
             });
 
-            // Perbarui tampilan tombol ID / EN
             const btnId = document.getElementById('langBtnId');
             const btnEn = document.getElementById('langBtnEn');
             if (btnId && btnEn) {
@@ -1466,6 +1746,7 @@
             }
 
             renderFeatures(activeFeatureFilter);
+            updateOrderCounter();
             restartTerminalDemo();
 
             try {
@@ -1478,7 +1759,7 @@
         }
 
         // =====================================================================
-        // RENDER & FILTER 21 FITUR
+        // RENDER & FILTER 21 FITUR DI HALAMAN UTAMA
         // =====================================================================
         function renderFeatures(filterKey) {
             activeFeatureFilter = filterKey || 'all';
@@ -1490,7 +1771,7 @@
                 : FEATURES_DATA.filter(item => item.cat === activeFeatureFilter);
 
             grid.innerHTML = filtered.map(item => `
-                <article class="p-5 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-cyan/60 transition-all flex flex-col justify-between group">
+                <article class="smooth-card p-5 rounded-2xl bg-sg-card/85 border border-sg-border hover:border-sg-cyan/60 flex flex-col justify-between group">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <div class="w-9 h-9 rounded-xl bg-white text-sg-blue flex items-center justify-center font-mono text-xs font-black shadow-sm group-hover:scale-105 transition-transform">
@@ -1529,41 +1810,99 @@
         }
 
         // =====================================================================
-        // CHECKLIST PILIH FITUR DI DALAM MODAL ORDER
+        // CHECKLIST PILIH FITUR ORDER MODERN (RAPI, BERANIMASI, & FILTERABLE)
         // =====================================================================
-        function initOrderFeatureChecklist() {
+        function renderOrderChecklist() {
             const container = document.getElementById('orderFeatureChecklist');
             if (!container) return;
 
-            // Tampilkan modul proteksi (3..21) agar klien bisa langsung mencentang fitur pilihannya
-            const selectable = FEATURES_DATA.filter(f => f.id >= 3);
-            container.innerHTML = selectable.map(f => `
-                <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-sg-surface/80 border border-sg-border/60 hover:border-sg-cyan/60 cursor-pointer text-[11px] text-slate-200 select-none">
-                    <input type="checkbox" value="${f.title}" class="order-feat-cb accent-[#3B66F5] w-3.5 h-3.5 rounded shrink-0" ${f.rec ? 'checked' : ''}>
-                    <span class="truncate">${f.title}</span>
-                </label>
-            `).join('');
+            const selectable = FEATURES_DATA.filter(f =>
+                f.id >= 3 && (activeOrderCatFilter === 'all' || f.cat === activeOrderCatFilter)
+            );
+
+            container.innerHTML = selectable.map(f => {
+                const isChecked = selectedOrderFeatureIds.has(f.id);
+                return `
+                    <div role="checkbox" tabindex="0" aria-checked="${isChecked}"
+                         data-feat-id="${f.id}"
+                         onclick="toggleOrderFeatureItem(${f.id}, this)"
+                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleOrderFeatureItem(${f.id}, this);}"
+                         class="order-feat-card ${isChecked ? 'is-checked' : ''}">
+                        <span class="custom-check-box" aria-hidden="true">
+                            <svg class="custom-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </span>
+                        <div class="min-w-0 flex-1 leading-tight">
+                            <div class="text-xs font-bold text-white truncate">${f.title}</div>
+                            <div class="text-[10px] font-mono text-slate-400 mt-0.5 truncate">${f.badge}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateOrderCounter();
+        }
+
+        function toggleOrderFeatureItem(id, cardEl) {
+            if (selectedOrderFeatureIds.has(id)) {
+                selectedOrderFeatureIds.delete(id);
+                if (cardEl) {
+                    cardEl.classList.remove('is-checked');
+                    cardEl.setAttribute('aria-checked', 'false');
+                }
+            } else {
+                selectedOrderFeatureIds.add(id);
+                if (cardEl) {
+                    cardEl.classList.add('is-checked');
+                    cardEl.setAttribute('aria-checked', 'true');
+                }
+            }
+            updateOrderCounter();
+        }
+
+        function updateOrderCounter() {
+            const badge = document.getElementById('orderSelectedCounter');
+            if (!badge) return;
+            const suffix = I18N[currentLang]?.counter_suffix || 'dipilih';
+            badge.textContent = selectedOrderFeatureIds.size + ' ' + suffix;
         }
 
         function selectRecommendedOrderFeatures() {
-            const recTitles = new Set(FEATURES_DATA.filter(f => f.rec).map(f => f.title));
-            document.querySelectorAll('.order-feat-cb').forEach(cb => {
-                cb.checked = recTitles.has(cb.value);
-            });
+            selectedOrderFeatureIds.clear();
+            FEATURES_DATA.filter(f => f.id >= 3 && f.rec).forEach(f => selectedOrderFeatureIds.add(f.id));
+            renderOrderChecklist();
         }
 
         function toggleAllOrderFeatures(checked) {
-            document.querySelectorAll('.order-feat-cb').forEach(cb => {
-                cb.checked = checked;
-            });
+            selectedOrderFeatureIds.clear();
+            if (checked) {
+                FEATURES_DATA.filter(f => f.id >= 3).forEach(f => selectedOrderFeatureIds.add(f.id));
+            }
+            renderOrderChecklist();
         }
 
-        function getSelectedOrderFeatures() {
-            const picked = [];
-            document.querySelectorAll('.order-feat-cb:checked').forEach(cb => {
-                picked.push(cb.value);
+        function initOrderCategoryTabs() {
+            const buttons = document.querySelectorAll('.order-cat-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeOrderCatFilter = btn.getAttribute('data-ocat') || 'all';
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-sg-electric', 'text-white', 'font-bold');
+                        b.classList.add('bg-sg-surface', 'text-slate-400', 'font-semibold');
+                    });
+                    btn.classList.remove('bg-sg-surface', 'text-slate-400', 'font-semibold');
+                    btn.classList.add('bg-sg-electric', 'text-white', 'font-bold');
+                    renderOrderChecklist();
+                });
             });
-            return picked;
+            renderOrderChecklist();
+        }
+
+        function getSelectedOrderFeatureTitles() {
+            return FEATURES_DATA
+                .filter(f => selectedOrderFeatureIds.has(f.id))
+                .map(f => f.title);
         }
 
         // =====================================================================
@@ -1586,7 +1925,7 @@
                     row.textContent = line.text;
                     box.appendChild(row);
                     box.scrollTop = box.scrollHeight;
-                }, idx * 480);
+                }, idx * 460);
                 terminalTimerIds.push(tid);
             });
         }
@@ -1598,31 +1937,48 @@
             const el = document.getElementById('heroGlitchWord');
             if (!el) return;
             const triggerBurst = () => {
+                if (document.hidden || isModalOpen) return;
                 el.classList.remove('glitch-burst');
                 void el.offsetWidth;
                 el.classList.add('glitch-burst');
             };
             el.addEventListener('click', triggerBurst);
-            setInterval(triggerBurst, 4600);
+            setInterval(triggerBurst, 4800);
         }
 
         // =====================================================================
-        // MODAL ORDER, SALIN CLIPBOARD, & TOAST
+        // MODAL ORDER (BUKA / TUTUP SMOOTH ANIMATION + ESCAPE KEY)
         // =====================================================================
+        let modalCloseTimer = null;
+
         function openOrderModal() {
             const modal = document.getElementById('orderModal');
             if (!modal) return;
+            if (modalCloseTimer) {
+                clearTimeout(modalCloseTimer);
+                modalCloseTimer = null;
+            }
+            isModalOpen = true;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    modal.classList.add('is-open');
+                });
+            });
         }
 
         function closeOrderModal() {
             const modal = document.getElementById('orderModal');
             if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            isModalOpen = false;
+            modal.classList.remove('is-open');
             document.body.style.overflow = '';
+            modalCloseTimer = setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 280);
         }
 
         function buildOrderMessage() {
@@ -1632,7 +1988,7 @@
             const actionEl = document.getElementById('orderAction');
             const actionLabel = actionEl ? actionEl.options[actionEl.selectedIndex].text : 'Force Close (Silent)';
             const notes = (document.getElementById('orderNotes')?.value || '').trim() || '-';
-            const picked = getSelectedOrderFeatures();
+            const picked = getSelectedOrderFeatureTitles();
 
             if (currentLang === 'en') {
                 const featText = picked.length > 0 ? picked.join(', ') : 'Will choose after sending file';
@@ -1708,23 +2064,24 @@
             }
         }
 
+        // Toast notifikasi animasi slide & fade halus
         let toastTimer = null;
         function showToast(message) {
             const box = document.getElementById('toastBox');
             const label = document.getElementById('toastMessage');
             if (!box || !label) return;
             label.textContent = message;
-            box.classList.remove('hidden');
-            box.classList.add('flex');
+            box.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            box.classList.add('opacity-100', 'translate-y-0');
             if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                box.classList.add('hidden');
-                box.classList.remove('flex');
+                box.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                box.classList.remove('opacity-100', 'translate-y-0');
             }, 3000);
         }
 
         // =====================================================================
-        // MENU MOBILE & FAQ ACCORDION
+        // MENU MOBILE, FAQ ACCORDION HALUS, & SCROLL PROGRESS / BACK-TO-TOP
         // =====================================================================
         function initMobileMenu() {
             const btn = document.getElementById('mobileMenuBtn');
@@ -1741,18 +2098,57 @@
         }
 
         function toggleFaq(btn) {
-            const content = btn.nextElementSibling;
+            const panel = btn.nextElementSibling;
             const chevron = btn.querySelector('.faq-chevron');
-            if (!content) return;
-            const isHidden = content.classList.contains('hidden');
-            content.classList.toggle('hidden', !isHidden);
+            if (!panel) return;
+            const willOpen = !panel.classList.contains('is-open');
+            panel.classList.toggle('is-open', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
             if (chevron) {
-                chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+                chevron.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
             }
         }
 
+        function scrollToTopSmooth() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function initSmoothScrollIndicators() {
+            const bar = document.getElementById('scrollProgressBar');
+            const topBtn = document.getElementById('backToTopBtn');
+            let ticking = false;
+
+            function updateOnScroll() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+                if (bar) {
+                    bar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+                }
+                if (topBtn) {
+                    const show = scrollTop > 420;
+                    topBtn.classList.toggle('opacity-0', !show);
+                    topBtn.classList.toggle('translate-y-4', !show);
+                    topBtn.classList.toggle('pointer-events-none', !show);
+                    topBtn.classList.toggle('opacity-100', show);
+                    topBtn.classList.toggle('translate-y-0', show);
+                }
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(updateOnScroll);
+                }
+            }, { passive: true });
+
+            updateOnScroll();
+        }
+
         // =====================================================================
-        // SCROLL REVEAL HALUS
+        // SCROLL REVEAL HALUS (INTERSECTION OBSERVER)
         // =====================================================================
         function initScrollReveal() {
             const items = document.querySelectorAll('.reveal-item');
@@ -1767,18 +2163,18 @@
                         obs.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.12 });
+            }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
             items.forEach(el => obs.observe(el));
         }
 
         // =====================================================================
-        // CANVAS LATAR BELAKANG PARTIKEL & GARIS GLITCH RESPONSIF
+        // CANVAS LATAR BELAKANG PARTIKEL GLITCH TEROPTIMASI (AUTO-PAUSE)
         // =====================================================================
         function initGlitchCanvas() {
             const canvas = document.getElementById('glitchBgCanvas');
             if (!canvas) return;
-            const ctx = canvas.getContext('2d');
+            const ctx = canvas.getContext('2d', { alpha: true });
             if (!ctx) return;
 
             let width = 0;
@@ -1791,41 +2187,49 @@
                 canvas.width = width;
                 canvas.height = height;
 
-                const count = width < 640 ? 14 : 24;
+                const count = width < 640 ? 10 : 18;
                 bars = Array.from({ length: count }, () => ({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    w: 24 + Math.random() * 90,
-                    h: 1.5 + Math.random() * 2,
-                    vx: (Math.random() > 0.5 ? 1 : -1) * (0.25 + Math.random() * 0.55),
+                    w: 24 + Math.random() * 84,
+                    h: 1.5 + Math.random() * 1.8,
+                    vx: (Math.random() > 0.5 ? 1 : -1) * (0.22 + Math.random() * 0.45),
                     color: Math.random() > 0.45
-                        ? 'rgba(56, 189, 248, 0.22)'
-                        : (Math.random() > 0.35 ? 'rgba(20, 184, 166, 0.22)' : 'rgba(244, 63, 94, 0.16)')
+                        ? 'rgba(56, 189, 248, 0.20)'
+                        : (Math.random() > 0.35 ? 'rgba(20, 184, 166, 0.20)' : 'rgba(244, 63, 94, 0.14)')
                 }));
             }
 
             function drawFrame() {
-                ctx.clearRect(0, 0, width, height);
-                for (let i = 0; i < bars.length; i++) {
-                    const b = bars[i];
-                    b.x += b.vx;
-                    if (b.x > width + 100) b.x = -b.w;
-                    if (b.x < -b.w - 100) b.x = width;
+                if (!document.hidden && !isModalOpen) {
+                    ctx.clearRect(0, 0, width, height);
+                    for (let i = 0; i < bars.length; i++) {
+                        const b = bars[i];
+                        b.x += b.vx;
+                        if (b.x > width + 100) b.x = -b.w;
+                        if (b.x < -b.w - 100) b.x = width;
 
-                    ctx.fillStyle = b.color;
-                    ctx.fillRect(b.x, b.y, b.w, b.h);
+                        ctx.fillStyle = b.color;
+                        ctx.fillRect(b.x, b.y, b.w, b.h);
+                    }
                 }
                 requestAnimationFrame(drawFrame);
             }
 
             resizeCanvas();
-            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('resize', resizeCanvas, { passive: true });
             requestAnimationFrame(drawFrame);
         }
 
-        // Tutup modal jika klik area gelap di luar kotak
+        // Tutup modal saat klik area luar atau tekan tombol ESC
         document.getElementById('orderModal')?.addEventListener('click', (e) => {
             if (e.target && e.target.id === 'orderModal') {
+                closeOrderModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isModalOpen) {
                 closeOrderModal();
             }
         });
@@ -1836,10 +2240,11 @@
             if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
             initFeatureTabs();
-            initOrderFeatureChecklist();
+            initOrderCategoryTabs();
             initHeroGlitch();
             initMobileMenu();
             initScrollReveal();
+            initSmoothScrollIndicators();
             initGlitchCanvas();
 
             let savedLang = 'id';
@@ -1853,5 +2258,5 @@
 </body>
 </html>
 <!-- ========================================================================= -->
-<!-- AKHIR TAHAP 2 / 2 — SELESAI (public/index.html LENGKAP)                   -->
+<!-- AKHIR FINAL TAHAP 2 / 2 — SELESAI (public/index.html FINAL LENGKAP)       -->
 <!-- ========================================================================= -->
